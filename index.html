@@ -1,0 +1,1723 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Finanze F.</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Finanze F.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F3F8F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Stile v1.1: fintech chiaro, verde smeraldo, carte arrotondate, icone colorate, barra in basso sul telefono */
+:root{
+  --bg:#F3F8F5; --surface:#FFFFFF; --sunk:#F1F6F3; --field:#F6FAF8; --ink:#10231C; --muted:#6B7C75; --line:#E3ECE7;
+  --accent:#0F7A55; --accent-2:#0B5E43; --accent-soft:#E2F4EB; --on-accent:#FFFFFF;
+  --hero:linear-gradient(135deg,#0A4A35 0%,#0E6A4B 52%,#17936A 100%);
+  --ok:#12A26C; --ok-soft:#E3F6EE; --warn:#B86E00; --warn-soft:#FDF1DD; --bad:#D93F45; --bad-soft:#FDECEC; --info:#2F80ED; --info-soft:#E8F1FD;
+  --t-red:#E5484D; --t-red-s:#FDECEC; --t-green:#12A26C; --t-green-s:#E3F6EE; --t-orange:#EE8A2E; --t-orange-s:#FEF1E4;
+  --t-purple:#7C5CFC; --t-purple-s:#EFEBFF; --t-blue:#2F80ED; --t-blue-s:#E8F1FD; --t-teal:#0EA5A4; --t-teal-s:#E0F5F5;
+  --t-pink:#E54D9A; --t-pink-s:#FDE9F3; --t-amber:#D29B00; --t-amber-s:#FCF3D6; --t-slate:#64748B; --t-slate-s:#EEF1F5;
+  --sh:0 1px 2px rgba(16,35,28,.04),0 8px 24px rgba(16,35,28,.06); --sh-lg:0 12px 32px rgba(10,74,53,.22);
+  --font:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --r:20px; --r-s:14px; color-scheme:light;
+  --c1:#12A26C; --c2:#2F80ED; --c3:#EE8A2E; --c4:#7C5CFC; --c5:#E54D9A; --c6:#0EA5A4; --c7:#64748B;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0B1411; --surface:#13201B; --sunk:#182821; --field:#182821; --ink:#E7F2EC; --muted:#8FA59B; --line:#22352D;
+  --accent:#3DD39B; --accent-2:#2FB583; --accent-soft:#143528; --on-accent:#05251A;
+  --hero:linear-gradient(135deg,#08392A 0%,#0C5840 55%,#127A57 100%);
+  --ok:#4CD69E; --ok-soft:#123326; --warn:#F0B44E; --warn-soft:#3A2B12; --bad:#FF7B7F; --bad-soft:#3D1C1D; --info:#6AA8FF; --info-soft:#15263D;
+  --t-red-s:#3A1D1F; --t-green-s:#123326; --t-orange-s:#3A2614; --t-purple-s:#26203F; --t-blue-s:#15263D; --t-teal-s:#103232; --t-pink-s:#3A1A2B; --t-amber-s:#352B0E; --t-slate-s:#222B36;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0B1411; --surface:#13201B; --sunk:#182821; --field:#182821; --ink:#E7F2EC; --muted:#8FA59B; --line:#22352D;
+  --accent:#3DD39B; --accent-2:#2FB583; --accent-soft:#143528; --on-accent:#05251A;
+  --hero:linear-gradient(135deg,#08392A 0%,#0C5840 55%,#127A57 100%);
+  --ok:#4CD69E; --ok-soft:#123326; --warn:#F0B44E; --warn-soft:#3A2B12; --bad:#FF7B7F; --bad-soft:#3D1C1D; --info:#6AA8FF; --info-soft:#15263D;
+  --t-red-s:#3A1D1F; --t-green-s:#123326; --t-orange-s:#3A2614; --t-purple-s:#26203F; --t-blue-s:#15263D; --t-teal-s:#103232; --t-pink-s:#3A1A2B; --t-amber-s:#352B0E; --t-slate-s:#222B36;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark }
+*{box-sizing:border-box}
+html{scroll-padding-top:90px}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 520px at 0% -8%,rgba(18,162,108,.13),transparent 60%),radial-gradient(800px 480px at 105% 0%,rgba(47,128,237,.10),transparent 55%),var(--bg);background-attachment:fixed;min-height:100vh}
+h1,h2,h3{margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:1.25rem;font-weight:800} h2{font-size:1.12rem;font-weight:750} h3{font-size:1rem;font-weight:700}
+p{margin:0} small{color:var(--muted)} a{color:var(--accent)}
+.num,td.n,.amount,.big,.kpi .val{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* intestazione */
+.topbar{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:12px max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;white-space:nowrap;flex:none}
+.pills{flex:0 1 auto;min-width:0}
+.logo i{width:34px;height:34px;border-radius:11px;background:var(--hero);display:grid;place-items:center;color:#fff;font-style:normal;font-size:.85rem;font-weight:800;box-shadow:var(--sh)}
+.pills{display:flex;gap:4px;background:var(--surface);padding:4px;border-radius:999px;box-shadow:var(--sh);overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills button{border:0;background:none;padding:7px 11px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap;font-size:.86rem}
+.pills button[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+.icobtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);box-shadow:var(--sh);display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FFD8A8,#F59F7A);display:grid;place-items:center;font-weight:800;color:#5B2A12;flex:none;box-shadow:var(--sh)}
+.banner{max-width:1080px;margin:8px auto 0;padding:0 18px}
+.banner div{background:var(--warn-soft);color:var(--warn);font-size:.8rem;padding:6px 12px;border-radius:999px;text-align:center}
+
+/* barra in basso (telefono) */
+.bottomnav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:none;background:var(--surface);border-radius:22px;box-shadow:0 10px 30px rgba(16,35,28,.16);padding:6px 4px;justify-content:space-around}
+.bottomnav button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 4px;min-width:58px;color:var(--muted);font-size:.68rem;font-weight:650;cursor:pointer;border-radius:14px}
+.bottomnav button svg.i{width:22px;height:22px}
+.bottomnav button[aria-current="page"]{color:var(--accent)}
+.bottomnav button[aria-current="page"] svg.i{stroke-width:2.3}
+.sheet-bg{position:fixed;inset:0;background:rgba(8,30,22,.35);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.15)}
+.sheet .grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 12px}
+.menu-row{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:12px 6px;border-radius:14px;cursor:pointer;text-align:left;font-weight:600}
+.menu-row:hover{background:var(--sunk)} .menu-row .spacer{flex:1} .menu-row .chev{color:var(--muted)}
+
+main{max-width:1080px;margin:0 auto;padding:8px max(18px,env(safe-area-inset-right,0px)) 110px max(18px,env(safe-area-inset-left,0px));display:grid;gap:22px}
+.section{display:grid;gap:12px;min-width:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.link{border:0;background:none;color:var(--accent);font-weight:700;cursor:pointer;font-size:.88rem;padding:4px 0;display:inline-flex;align-items:center;gap:2px}
+.hint{color:var(--muted);font-size:.86rem;max-width:72ch}
+.panel{background:var(--surface);border-radius:var(--r);padding:18px;box-shadow:var(--sh);min-width:0}
+.stack{display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.home{display:grid;grid-template-columns:1fr;gap:22px}
+@media (min-width:980px){ .home .funds.scroll{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0} .home .funds.scroll .fund{min-width:0} .home{grid-template-columns:1.15fr .85fr;align-items:start} .home .colA,.home .colB{display:grid;gap:22px;min-width:0} }
+@media (max-width:979px){ .home .colA,.home .colB{display:contents} }
+
+/* saluto e carta del saldo */
+.hello{display:flex;align-items:center;gap:12px}
+.hello small{display:block;font-size:.85rem;font-weight:600;color:var(--accent)}
+.hello b{font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;color:#fff;background:var(--hero);box-shadow:var(--sh-lg);display:grid;gap:14px}
+.hero::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-120px;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%)}
+.hero::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;left:-60px;bottom:-130px;background:radial-gradient(circle,rgba(120,255,200,.18),rgba(255,255,255,0) 70%)}
+.hero .lab{font-size:.85rem;opacity:.85;display:flex;align-items:center;gap:8px;font-weight:600}
+.hero .lab button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;cursor:pointer}
+.hero .lab button svg.i{width:16px;height:16px}
+.hero .tot{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.hero .delta{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;width:max-content;font-weight:600}
+.hero .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+.hero .mini div{background:rgba(255,255,255,.11);border-radius:14px;padding:9px 10px;min-width:0}
+.hero .mini span{display:block;font-size:.7rem;opacity:.8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .mini b{font-size:.98rem;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cardart{position:absolute;right:18px;top:18px;width:96px;height:62px;border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25);padding:8px 10px;font-size:.62rem;font-weight:700;letter-spacing:.06em;display:flex;flex-direction:column;justify-content:space-between}
+.cardart i{display:block;width:20px;height:14px;border-radius:3px;background:linear-gradient(135deg,#F7D774,#D9A93A)}
+@media (max-width:420px){ .cardart{display:none} .hero .tot{font-size:2rem} }
+
+/* azioni rapide */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick button{border:0;background:none;display:grid;justify-items:center;gap:7px;cursor:pointer;font-size:.8rem;font-weight:650;color:var(--ink)}
+.quick button span.q{width:54px;height:54px;border-radius:18px;background:var(--surface);box-shadow:var(--sh);display:grid;place-items:center;color:var(--accent)}
+.quick button span.q svg.i{width:24px;height:24px}
+
+/* icone tonde colorate */
+.ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--t-slate-s);color:var(--t-slate)}
+.ic.sm{width:34px;height:34px;border-radius:11px} .ic.sm svg.i{width:17px;height:17px}
+.ic.red{background:var(--t-red-s);color:var(--t-red)} .ic.green{background:var(--t-green-s);color:var(--t-green)} .ic.orange{background:var(--t-orange-s);color:var(--t-orange)}
+.ic.purple{background:var(--t-purple-s);color:var(--t-purple)} .ic.blue{background:var(--t-blue-s);color:var(--t-blue)} .ic.teal{background:var(--t-teal-s);color:var(--t-teal)}
+.ic.pink{background:var(--t-pink-s);color:var(--t-pink)} .ic.amber{background:var(--t-amber-s);color:var(--t-amber)} .ic.slate{background:var(--t-slate-s);color:var(--t-slate)}
+.fg-red{--fc:var(--t-red)} .fg-green{--fc:var(--t-green)} .fg-orange{--fc:var(--t-orange)} .fg-purple{--fc:var(--t-purple)} .fg-blue{--fc:var(--t-blue)} .fg-teal{--fc:var(--t-teal)} .fg-pink{--fc:var(--t-pink)} .fg-amber{--fc:var(--t-amber)} .fg-slate{--fc:var(--t-slate)}
+
+/* fondi */
+.funds{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.funds.scroll{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:-4px -2px -10px;scrollbar-width:none}
+.funds.scroll::-webkit-scrollbar{display:none}
+.funds.scroll .fund{min-width:172px;scroll-snap-align:start}
+.fund{background:var(--surface);border-radius:var(--r);padding:14px;display:grid;gap:8px;box-shadow:var(--sh)}
+.fund .top{display:flex;align-items:center;gap:10px}
+.fund-name{font-weight:700;font-size:.9rem;line-height:1.25}
+.fund-bal{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fund-meta{display:flex;justify-content:space-between;gap:8px;font-size:.76rem;color:var(--muted);flex-wrap:wrap}
+.bar{height:7px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px;background:var(--fc,var(--accent))}
+
+/* obiettivo (fondo emergenza) */
+.goal{display:flex;gap:14px;align-items:center}
+.goal .body{flex:1;min-width:0;display:grid;gap:6px}
+.goal .body .row{justify-content:space-between}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--sunk) 0);display:grid;place-items:center;flex:none}
+.ring b{width:50px;height:50px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.hero .ring{background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.2) 0)} .hero .ring b{background:#0F6A4B;color:#fff}
+
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.info{background:var(--accent-soft);color:var(--accent)}
+.alerts{display:grid;gap:8px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--surface);box-shadow:var(--sh);font-size:.88rem;border-left:4px solid var(--line)}
+.alert.bad{border-left-color:var(--bad)} .alert.warn{border-left-color:var(--warn)} .alert.ok{border-left-color:var(--ok);background:var(--ok-soft);box-shadow:none} .alert.info{border-left-color:var(--accent)}
+.alert b{font-weight:700}
+
+/* passi del mese */
+.steps{display:grid;gap:4px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.step+.step{border-top:1px dashed var(--line)}
+.step .d{width:46px;flex:none;text-align:center;border-radius:14px;background:var(--accent-soft);color:var(--accent);padding:6px 0;line-height:1.05}
+.step .d b{display:block;font-size:1.1rem;font-weight:800} .step .d span{font-size:.66rem;font-weight:700;text-transform:uppercase}
+.step.done .d{background:var(--ok-soft);color:var(--ok)}
+
+/* tabelle */
+.tablewrap{overflow-x:auto;border-radius:var(--r-s);background:var(--surface);box-shadow:var(--sh)}
+.panel .tablewrap{box-shadow:none;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650;color:var(--muted);font-size:.74rem;background:var(--sunk);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.total td{font-weight:750;background:var(--accent-soft)}
+.pos{color:var(--ok)} .red{color:var(--bad)} .mut{color:var(--muted)}
+
+/* lista movimenti */
+.mlist{display:grid;background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;padding:4px 0}
+.mday{font-size:.78rem;font-weight:750;color:var(--muted);padding:12px 16px 4px;text-transform:capitalize}
+.mrow{display:grid;grid-template-columns:42px 1fr auto;gap:12px;padding:10px 16px;border:0;align-items:center;background:none;text-align:left;width:100%;cursor:pointer}
+.mrow:hover{background:var(--sunk)}
+.mrow .t{min-width:0} .mrow .t b{font-weight:650;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.93rem}
+.mrow .t small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.78rem}
+.mrow .a{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-weight:750;font-size:.93rem}
+.mrow .a small{display:block;font-weight:500;font-size:.72rem}
+.seg{display:inline-flex;background:var(--surface);border-radius:999px;padding:4px;box-shadow:var(--sh);gap:2px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:999px;font-weight:650;color:var(--muted);cursor:pointer;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:999px;padding:0 14px;box-shadow:var(--sh);flex:1;min-width:180px;color:var(--muted)}
+.search input[type=text]{border:0;background:none;min-height:44px;flex:1;outline:none;color:var(--ink);padding:0;box-shadow:none}
+
+/* pulsanti e campi */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:700;min-height:42px}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:linear-gradient(135deg,#0E6A4B,#16956B);color:#fff;box-shadow:0 6px 16px rgba(15,122,85,.28)}
+:root[data-theme="dark"] .btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+.btn.ghost{background:var(--surface);color:var(--ink);box-shadow:var(--sh)}
+.btn.small{min-height:34px;padding:5px 12px;font-size:.84rem}
+.btn[disabled]{opacity:.5;cursor:default}
+label.f{display:grid;gap:5px;font-size:.8rem;color:var(--muted);min-width:0}
+label.f>span{font-weight:650}
+input[type=text],input[type=date],input[type=number],input[type=email],select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:var(--r-s);padding:8px 12px;background:var(--field);color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input.money{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+textarea{min-height:80px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.form .wide{grid-column:1/-1}
+details>summary{cursor:pointer;font-weight:700;list-style-position:inside}
+details[open]>summary{margin-bottom:12px}
+dialog{border:0;border-radius:24px;padding:0;background:var(--surface);color:var(--ink);width:min(620px,96vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(8,30,22,.4)}
+@media (max-width:640px){ dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:24px 24px 0 0;max-height:94vh} }
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 10px;position:sticky;top:0;background:var(--surface);z-index:1}
+.dlg-b{padding:6px 18px 16px;display:grid;gap:12px}
+.dlg-f{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--surface);flex-wrap:wrap}
+.secthead{display:flex;align-items:center;gap:12px}
+.big{font-size:1.75rem;font-weight:800;letter-spacing:-.02em}
+.kpi{display:grid;gap:2px} .kpi .lab{font-size:.78rem;color:var(--muted);font-weight:650} .kpi .val{font-size:1.4rem;font-weight:800;letter-spacing:-.02em} .kpi .sub{font-size:.8rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0A4A35;color:#fff;padding:11px 18px;border-radius:999px;z-index:60;font-size:.88rem;font-weight:600;max-width:92vw;box-shadow:var(--sh-lg)}
+.login{max-width:420px;margin:14vh auto;padding:28px;display:grid;gap:16px;text-align:center;justify-items:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg text{fill:var(--muted);font-family:var(--font);font-size:11px}
+.donut{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.donut ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.86rem}
+.donut li{display:grid;grid-template-columns:12px 1fr auto auto;gap:8px;align-items:center}
+.donut li i{width:10px;height:10px;border-radius:50%}
+.donut li span.p{color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.donut li b{font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:right}
+@media (max-width:520px){ .donut{grid-template-columns:1fr;justify-items:center} .donut ul{width:100%} }
+.profile{display:flex;gap:14px;align-items:center}
+.profile .avatar{width:56px;height:56px;font-size:1.3rem}
+.imp-row td{vertical-align:middle} .imp-row select,.imp-row input{min-height:36px;padding:5px 9px}
+.muted-row td{opacity:.6}
+.hide-s{}
+@media (max-width:1099px){ .logo .hide-m{display:none} }
+@media (max-width:899px){ .bottomnav{display:flex} .pills{display:none} .hide-m{display:none!important} }
+@media (min-width:900px){ .only-m{display:none!important} }
+@media (max-width:560px){ .hide-s{display:none} main{gap:18px} .panel{padding:16px} }
+</style>
+</head>
+<body>
+<div id="banner" class="banner" hidden></div>
+<div id="app"><div class="login panel"><h1>Finanze F.</h1><p class="hint">Caricamento…</p></div></div>
+<dialog id="dlg"></dialog>
+<script src="firebase-config.js"></script>
+<script>
+/* ==== MOTORE DI CALCOLO — App finanze personali (v1) ====
+   Importi in centesimi (interi). Date 'AAAA-MM-GG'.
+   Contenitori: U = conto UniCredit, C = contanti.
+   Saldo di un contenitore = somma degli importi dei suoi movimenti.
+   Fondo = somma delle ripartizioni (alloc) dei movimenti su quel fondo.
+   Liquidità libera di un contenitore = saldo − fondi di quel contenitore.
+   Fondi tecnici fin_sic / fin_vita / fin_fire = soldi già decisi per Fineco, in attesa del bonifico. */
+const Motore = (() => {
+  const TECNICI = [
+    { id: 'fin_sic', nome: 'In attesa → conto sicurezza', conto: 'U', mensile: 0, tetto: null, tecnico: true },
+    { id: 'fin_vita', nome: 'In attesa → conto vita', conto: 'U', mensile: 0, tetto: null, tecnico: true },
+    { id: 'fin_fire', nome: 'In attesa → conto FIRE', conto: 'U', mensile: 0, tetto: null, tecnico: true },
+  ];
+  const TIPI = {
+    partenza: 'Saldo di partenza', stipendio: 'Stipendio', coaching: 'Coaching', entrata: 'Altra entrata',
+    tredicesima: 'Tredicesima (5.4 B)', straordinaria: 'Somma straordinaria (5.4 C)', spesa: 'Spesa',
+    conto_comune: 'Conto comune', bonifico_fineco: 'Bonifico a Fineco', accantonamento: 'Accantonamento ai fondi',
+    giroconto_fondi: 'Spostamento tra fondi', prelievo: 'Prelievo / versamento contanti', rettifica: 'Rettifica',
+  };
+  const INTERNI = ['accantonamento', 'giroconto_fondi'];
+
+  /* ---------- date e numeri ---------- */
+  const pad = n => String(n).padStart(2, '0');
+  const oggi = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  function addGiorni(s, n) { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function addMesi(s, n) {
+    const [a, m, g] = s.split('-').map(Number); const t = (a * 12 + (m - 1)) + n;
+    const aa = Math.floor(t / 12), mm = t % 12 + 1; const ult = new Date(Date.UTC(aa, mm, 0)).getUTCDate();
+    return aa + '-' + pad(mm) + '-' + pad(Math.min(g, ult));
+  }
+  const giorniTra = (a, b) => Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z')) / 86400000);
+  const meseDi = s => s.slice(0, 7);
+  function dataNelMese(mese, giorno) { const [a, m] = mese.split('-').map(Number); const ult = new Date(Date.UTC(a, m, 0)).getUTCDate(); return mese + '-' + pad(Math.min(giorno, ult)); }
+  const meseSucc = mese => addMesi(mese + '-01', 1).slice(0, 7);
+  const mesePrec = mese => addMesi(mese + '-01', -1).slice(0, 7);
+  function euro(c, segno) {
+    if (c == null || isNaN(c)) return '—';
+    const neg = c < 0, a = Math.abs(Math.round(c));
+    const s = Math.floor(a / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + pad(a % 100);
+    return (neg ? '−' : (segno && c > 0 ? '+' : '')) + s + ' €';
+  }
+  function centesimi(v) { // "1.234,56" | "-12,3" | "12.30" | 12.3 → centesimi
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return Math.round(v * 100);
+    let s = String(v).trim().replace(/[€\s ]/g, '').replace(/−/g, '-');
+    if (!s) return null;
+    let neg = false; if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+    if (s.endsWith('-')) { neg = true; s = s.slice(0, -1); }
+    const lc = s.lastIndexOf(','), lp = s.lastIndexOf('.');
+    if (lc > -1 && lp > -1) s = lc > lp ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+    else if (lc > -1) s = s.replace(/\./g, '').replace(',', '.');
+    else if (lp > -1 && /^\-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    const n = Number(s); if (isNaN(n)) return null;
+    return Math.round((neg ? -n : n) * 100);
+  }
+  function dataDa(v) { // gg/mm/aaaa | gg.mm.aa | aaaa-mm-gg | numero seriale Excel | Date
+    if (v == null || v === '') return null;
+    if (v instanceof Date && !isNaN(v)) return v.getFullYear() + '-' + pad(v.getMonth() + 1) + '-' + pad(v.getDate());
+    if (typeof v === 'number' && v > 20000 && v < 80000) { const d = new Date(Date.UTC(1899, 11, 30) + v * 86400000); return d.toISOString().slice(0, 10); }
+    const s = String(v).trim();
+    let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return m[1] + '-' + pad(+m[2]) + '-' + pad(+m[3]);
+    m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);
+    if (m) { let a = +m[3]; if (a < 100) a += 2000; return a + '-' + pad(+m[2]) + '-' + pad(+m[1]); }
+    return null;
+  }
+  const nuovoId = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  /* ---------- parametri predefiniti (dati di Francesco, 29–31/10 e 08/12/2026) ---------- */
+  function parametriPredefiniti() { // valori neutri: i numeri veri arrivano dal file dei dati iniziali (Impostazioni → Importa backup)
+    return {
+      versione: 1, avvio: oggi(), soglia: 30000, giornoChiusura: 26, giornoStipendio: 27, tolleranza: 100,
+      contenitori: [{ id: 'U', nome: 'Conto U (UniCredit)' }, { id: 'C', nome: 'Contanti' }],
+      entrate: [{ id: 'stip', nome: 'Stipendio', tipo: 'stipendio', conto: 'U', giorno: 27, importo: 0 }],
+      contoComune: { bonifico: 0, giornoBonifico: 27, contanti: 0, giornoContanti: 7, quotaTredicesima: 0 },
+      fineco: { pacPieno: 0, pacRiempimento: 0, quotaSicurezza: 0, pacMeseMagro: 0, sicurezzaObiettivo: 0, sicurezzaSaldo: 0, sicurezzaData: oggi(),
+        sogliaReintegro: 50000, primoRiempimento: false, vitaObiettivo: null, vitaSaldo: 0, vitaData: oggi(), quotaLibera: 0.2 },
+      fondi: [{ id: 'viaggi', nome: 'Viaggi personali', conto: 'U', mensile: 0, tetto: null, voci: [] }],
+      categorie: ['Carburante', 'Svago e cene', 'Regali', 'Telefono', 'Altro'],
+      scadenze: [],
+    };
+  }
+  function regolePredefinite() {
+    return [
+      { cerca: 'emolument|stipendio', segno: 'entrata', tipo: 'stipendio' },
+      { cerca: 'fineco', segno: 'uscita', tipo: 'bonifico_fineco' },
+      { cerca: 'prelievo|prelevamento|atm|bancomat', segno: 'uscita', tipo: 'prelievo' },
+    ];
+  }
+  function datiVuoti() {
+    return { parametri: parametriPredefiniti(), regole: regolePredefinite(), mappa: null, movimenti: [], chiusure: {}, diario: [] };
+  }
+
+  /* ---------- fondi ---------- */
+  const tuttiFondi = p => [...(p.fondi || []), ...TECNICI];
+  const fondoById = (p, id) => tuttiFondi(p).find(f => f.id === id);
+  const contoFondo = (p, id) => (fondoById(p, id) || {}).conto || 'U';
+
+  /* ---------- saldi ---------- */
+  function ordina(movs) { return [...movs].sort((a, b) => a.data < b.data ? -1 : a.data > b.data ? 1 : (a.creato || 0) - (b.creato || 0)); }
+  function saldi(dati, finoA) {
+    const p = dati.parametri, r = { U: 0, C: 0, fondi: {} };
+    tuttiFondi(p).forEach(f => r.fondi[f.id] = 0);
+    for (const m of dati.movimenti) {
+      if (finoA && m.data > finoA) continue;
+      r[m.conto] = (r[m.conto] || 0) + (m.importo || 0);
+      for (const [f, v] of Object.entries(m.alloc || {})) r.fondi[f] = (r.fondi[f] || 0) + v;
+    }
+    let fU = 0, fC = 0;
+    for (const [f, v] of Object.entries(r.fondi)) { if (contoFondo(p, f) === 'C') fC += v; else fU += v; }
+    r.fondiU = fU; r.fondiC = fC; r.liqU = r.U - fU; r.liqC = r.C - fC;
+    return r;
+  }
+
+  /* ---------- controllo di un movimento ---------- */
+  function controllaMovimento(p, m) {
+    const err = [];
+    if (!m.data || !/^\d{4}-\d{2}-\d{2}$/.test(m.data)) err.push('data mancante');
+    if (!['U', 'C'].includes(m.conto)) err.push('contenitore non valido');
+    if (!Number.isInteger(m.importo)) err.push('importo non valido');
+    for (const [f, v] of Object.entries(m.alloc || {})) {
+      if (!fondoById(p, f)) err.push('fondo sconosciuto: ' + f);
+      else if (contoFondo(p, f) !== m.conto) err.push('il fondo ' + fondoById(p, f).nome + ' non sta su questo contenitore');
+      if (!Number.isInteger(v)) err.push('ripartizione non valida');
+    }
+    if (m.importo && !INTERNI.includes(m.tipo)) {
+      const tot = Object.values(m.alloc || {}).reduce((a, b) => a + b, 0);
+      if (m.importo > 0 && (tot > m.importo || tot < 0) && !Object.values(m.alloc || {}).some(v => v < 0)) err.push('la ripartizione supera l\'importo');
+      if (m.importo < 0 && (tot < m.importo || tot > 0) && !Object.values(m.alloc || {}).some(v => v > 0)) err.push('la ripartizione supera l\'importo');
+    }
+    if (m.tipo === 'bonifico_fineco') {
+      const f = m.fineco || {}; const t = (f.pac || 0) + (f.sic || 0) + (f.vita || 0) + (f.fire || 0);
+      if (t !== -m.importo) err.push('le voci del bonifico (' + euro(t) + ') non danno l\'importo (' + euro(-m.importo) + ')');
+    }
+    return err;
+  }
+
+  /* ---------- conti Fineco visti da qui (sicurezza e vita) ---------- */
+  function bonificiFineco(dati, finoA) { return ordina(dati.movimenti.filter(m => m.tipo === 'bonifico_fineco' && (!finoA || m.data <= finoA))); }
+  function statoFineco(dati, finoA) {
+    const p = dati.parametri, f = p.fineco, s = saldi(dati, finoA);
+    let sic = f.sicurezzaSaldo || 0, vita = f.vitaSaldo || 0, primo = !!f.primoRiempimento, pac = 0, fire = 0;
+    for (const m of bonificiFineco(dati, finoA)) {
+      const b = m.fineco || {};
+      if (m.data > (f.sicurezzaData || '0000')) { sic += b.sic || 0; if (sic >= f.sicurezzaObiettivo) primo = true; }
+      if (m.data > (f.vitaData || '0000')) vita += b.vita || 0;
+      pac += b.pac || 0; fire += b.fire || 0;
+    }
+    if (sic >= f.sicurezzaObiettivo) primo = true;
+    const attesaSic = s.fondi.fin_sic || 0, attesaVita = s.fondi.fin_vita || 0, attesaFire = s.fondi.fin_fire || 0;
+    const mancanteSic = Math.max(0, f.sicurezzaObiettivo - sic - attesaSic);
+    const mancanteVita = f.vitaObiettivo == null ? Infinity : Math.max(0, f.vitaObiettivo - vita - attesaVita);
+    return { sic, vita, primo, attesaSic, attesaVita, attesaFire, mancanteSic, mancanteVita, pieno: sic + attesaSic >= f.sicurezzaObiettivo, versatoPac: pac, versatoFire: fire };
+  }
+  // divide una somma tra sicurezza (fino all'obiettivo), vita (fino all'obiettivo) e FIRE
+  function cascataRisparmio(st, importo) {
+    const sic = Math.min(importo, st.mancanteSic); let r = importo - sic;
+    const vita = Math.min(r, st.mancanteVita); r -= vita;
+    return { sic, vita, fire: r };
+  }
+
+  /* ---------- piano del bonifico a Fineco (giorno dello stipendio) ---------- */
+  function pianoFineco(dati, data) {
+    const f = dati.parametri.fineco, st = statoFineco(dati, data);
+    const mancante = Math.max(0, f.sicurezzaObiettivo - st.sic - st.attesaSic);
+    let pac, sicReg, regola;
+    if (mancante <= 0) { pac = f.pacPieno; sicReg = 0; regola = 'Fondo emergenza pieno: PAC ' + euro(f.pacPieno) + ' (regola 2.1.1)'; }
+    else if (st.primo && mancante < f.sogliaReintegro) { pac = f.pacPieno; sicReg = 0; regola = 'Mancano ' + euro(mancante) + ' (meno di ' + euro(f.sogliaReintegro) + '): PAC invariato, reintegro con i primi avanzi (regola 5.2.4)'; }
+    else { pac = f.pacRiempimento; sicReg = Math.min(f.quotaSicurezza, mancante); regola = 'Fondo emergenza da riempire (mancano ' + euro(mancante) + '): PAC ' + euro(f.pacRiempimento) + ' + ' + euro(sicReg) + ' al conto sicurezza (regole 2.1.1 e 5.2.4)'; }
+    const sic = sicReg + st.attesaSic, vita = st.attesaVita, fire = st.attesaFire;
+    return { pac, sicReg, sic, vita, fire, totale: pac + sic + vita + fire, daLiquidita: pac + sicReg, regola, stato: st };
+  }
+  function movimentoBonifico(dati, data, piano, extra) {
+    const alloc = {};
+    if (piano.sic - piano.sicReg) alloc.fin_sic = -(piano.sic - piano.sicReg);
+    if (piano.vita) alloc.fin_vita = -piano.vita;
+    if (piano.fire) alloc.fin_fire = -piano.fire;
+    return Object.assign({ id: nuovoId(), data, conto: 'U', tipo: 'bonifico_fineco', importo: -(piano.pac + piano.sic + piano.vita + piano.fire), descrizione: 'Bonifico a Fineco', alloc, fineco: { pac: piano.pac, sic: piano.sic, vita: piano.vita, fire: piano.fire }, nota: '' }, extra || {});
+  }
+
+  /* ---------- accantonamenti mensili ai fondi ---------- */
+  function accantonamenti(dati, data, conto) {
+    const p = dati.parametri, s = saldi(dati, data), out = {};
+    for (const f of p.fondi) {
+      if (f.conto !== conto || !f.mensile) continue;
+      let q = f.mensile;
+      if (f.tetto != null) q = Math.max(0, Math.min(q, f.tetto - (s.fondi[f.id] || 0)));
+      if (q) out[f.id] = q;
+    }
+    return out;
+  }
+
+  /* ---------- chiusura del 26 (avanzo A, riconciliazione) ---------- */
+  function chiusura(dati, mese, saldoBancaU, contantiContati) {
+    const p = dati.parametri, data = dataNelMese(mese, p.giornoChiusura), s = saldi(dati, data);
+    // stipendio del mese già arrivato prima della chiusura (dicembre: ~20) → non è avanzo
+    const stipAnticipato = dati.movimenti.filter(m => m.conto === 'U' && m.tipo === 'stipendio' && meseDi(m.data) === mese && m.data <= data).reduce((a, m) => a + m.importo, 0);
+    const liqPerAvanzo = s.liqU - stipAnticipato;
+    const eccedenze = {};
+    for (const f of p.fondi) if (f.tetto != null && f.conto === 'U' && (s.fondi[f.id] || 0) > f.tetto) eccedenze[f.id] = s.fondi[f.id] - f.tetto;
+    const ecc = Object.values(eccedenze).reduce((a, b) => a + b, 0);
+    const avanzoLiq = Math.max(0, liqPerAvanzo - p.soglia);
+    const avanzo = avanzoLiq + ecc;
+    const st = statoFineco(dati, data), dest = cascataRisparmio(st, avanzo);
+    const diffU = saldoBancaU == null ? null : saldoBancaU - s.U;
+    const diffC = contantiContati == null ? null : contantiContati - s.C;
+    const ricOk = (diffU == null || Math.abs(diffU) <= p.tolleranza) && (diffC == null || Math.abs(diffC) <= p.tolleranza);
+    return { mese, data, saldi: s, stipAnticipato, liqPerAvanzo, avanzoLiq, eccedenze, avanzo, dest, diffU, diffC, ricOk, statoFineco: st, saldoBancaU, contantiContati };
+  }
+  function movimentoAvanzo(ch) {
+    if (!ch.avanzo) return null;
+    const alloc = {};
+    if (ch.dest.sic) alloc.fin_sic = ch.dest.sic; if (ch.dest.vita) alloc.fin_vita = ch.dest.vita; if (ch.dest.fire) alloc.fin_fire = ch.dest.fire;
+    for (const [f, v] of Object.entries(ch.eccedenze)) alloc[f] = -v;
+    return { id: nuovoId(), data: ch.data, conto: 'U', tipo: 'giroconto_fondi', importo: 0, descrizione: 'Avanzo A del ' + ch.data.split('-').reverse().join('/') + ' (regola 5.4 A)', alloc, nota: '' };
+  }
+
+  /* ---------- piano del giorno dello stipendio ---------- */
+  function pianoStipendio(dati, data, opz) {
+    opz = opz || {};
+    const p = dati.parametri, mese = meseDi(data);
+    const inizio = dataNelMese(mesePrec(mese), p.giornoChiusura + 1 > 28 ? 28 : p.giornoChiusura + 1);
+    const stipReg = dati.movimenti.filter(m => m.conto === 'U' && m.tipo === 'stipendio' && m.data >= dataNelMese(mese, 1) && m.data <= data);
+    const entr = p.entrate.find(e => e.tipo === 'stipendio') || { importo: 0 };
+    const stipendio = stipReg.length ? 0 : (opz.stipendio != null ? opz.stipendio : entr.importo);
+    const pf = pianoFineco(dati, data);
+    if (opz.pac != null) { pf.pac = opz.pac; pf.totale = pf.pac + pf.sic + pf.vita + pf.fire; pf.daLiquidita = pf.pac + pf.sicReg; }
+    const accU = accantonamenti(dati, data, 'U'), accC = accantonamenti(dati, data, 'C');
+    const totAccU = Object.values(accU).reduce((a, b) => a + b, 0), totAccC = Object.values(accC).reduce((a, b) => a + b, 0);
+    const cc = p.contoComune.bonifico;
+    const s = saldi(dati, data);
+    const liqUDopo = s.liqU + stipendio - cc - pf.daLiquidita - totAccU;
+    const liqCDopo = s.liqC - totAccC;
+    const avvisi = [];
+    if (liqUDopo < 0) {
+      const f = p.fineco;
+      avvisi.push('Dopo il 27 la liquidità del conto U sarebbe ' + euro(liqUDopo) + '. Mese magro: si investe meno (PAC ' + euro(f.pacMeseMagro) + ', regola 5.2.3); il fondo emergenza non si tocca.');
+    }
+    if (liqCDopo < 0) avvisi.push('Contanti insufficienti per gli accantonamenti in contanti (mancano ' + euro(-liqCDopo) + ').');
+    return { data, mese, stipendio, stipendioGiaRegistrato: stipReg.length > 0, contoComune: cc, fineco: pf, accU, accC, totAccU, totAccC, liqUPrima: s.liqU, liqUDopo, liqCPrima: s.liqC, liqCDopo, avvisi, inizio };
+  }
+  function movimentiStipendio(dati, piano) {
+    const out = [], d = piano.data, base = Date.now();
+    let k = 0; const c = () => base + (k++);
+    if (piano.stipendio) out.push({ id: nuovoId(), data: d, conto: 'U', tipo: 'stipendio', importo: piano.stipendio, descrizione: 'Stipendio', alloc: {}, nota: '', creato: c() });
+    if (piano.contoComune) out.push({ id: nuovoId(), data: d, conto: 'U', tipo: 'conto_comune', importo: -piano.contoComune, descrizione: 'Bonifico al conto comune', alloc: {}, nota: '', creato: c() });
+    if (piano.fineco.totale) out.push(Object.assign(movimentoBonifico(dati, d, piano.fineco), { creato: c() }));
+    if (piano.totAccU) out.push({ id: nuovoId(), data: d, conto: 'U', tipo: 'accantonamento', importo: 0, descrizione: 'Accantonamento mensile ai fondi', alloc: Object.assign({}, piano.accU), nota: '', creato: c() });
+    if (piano.totAccC) out.push({ id: nuovoId(), data: d, conto: 'C', tipo: 'accantonamento', importo: 0, descrizione: 'Accantonamento mensile in contanti', alloc: Object.assign({}, piano.accC), nota: '', creato: c() });
+    return out;
+  }
+
+  /* ---------- somme extra (regolamento 5.4 B e C) ---------- */
+  function spazioViaggi(dati, data) {
+    const f = dati.parametri.fondi.find(x => x.id === 'viaggi'); if (!f) return 0;
+    if (f.tetto == null) return Infinity;
+    return Math.max(0, f.tetto - (saldi(dati, data).fondi.viaggi || 0));
+  }
+  function calcolaB(dati, importo, data) { // tredicesima
+    const p = dati.parametri, quotaCC = Math.min(importo, p.contoComune.quotaTredicesima);
+    const resto = importo - quotaCC, viaggi = Math.min(resto, spazioViaggi(dati, data));
+    const oltre = resto - viaggi, st = statoFineco(dati, data), d = cascataRisparmio(st, oltre);
+    return { tipo: 'tredicesima', importo, contoComune: quotaCC, viaggi, liquidita: 0, sic: d.sic, vita: d.vita, fire: d.fire,
+      spiegazione: 'Quota al conto comune ' + euro(quotaCC) + '; il resto al fondo viaggi personali' + (oltre ? ' fino al tetto, l\'eccedenza come avanzo A' : '') + ' (regole 5.4 B e 5.6).' };
+  }
+  function calcolaC(dati, importo, data, liberaA) { // somma straordinaria; liberaA: 'viaggi' | 'liquidita'
+    const p = dati.parametri, libero = Math.round(importo * p.fineco.quotaLibera);
+    let viaggi = 0, liquidita = 0;
+    if (liberaA === 'liquidita') liquidita = libero; else { viaggi = Math.min(libero, spazioViaggi(dati, data)); liquidita = libero - viaggi; }
+    const st = statoFineco(dati, data), d = cascataRisparmio(st, importo - libero);
+    return { tipo: 'straordinaria', importo, contoComune: 0, viaggi, liquidita, sic: d.sic, vita: d.vita, fire: d.fire,
+      spiegazione: '20% libero (' + euro(libero) + ') ' + (liberaA === 'liquidita' ? 'da spendere' : 'al fondo viaggi personali') + '; poi fondo emergenza fino a ' + euro(p.fineco.sicurezzaObiettivo) + ', poi conto vita' + (p.fineco.vitaObiettivo == null ? ' (obiettivo non ancora fissato: tutto lì)' : ' fino all\'obiettivo') + ', poi FIRE (regola 5.4 C).' };
+  }
+  function movimentiExtra(dati, r, data, descrizione, nota) {
+    const alloc = {};
+    if (r.viaggi) alloc.viaggi = r.viaggi; if (r.sic) alloc.fin_sic = r.sic; if (r.vita) alloc.fin_vita = r.vita; if (r.fire) alloc.fin_fire = r.fire;
+    const base = Date.now();
+    const out = [{ id: nuovoId(), data, conto: 'U', tipo: r.tipo, importo: r.importo, descrizione: descrizione || TIPI[r.tipo], alloc, nota: nota || '', creato: base }];
+    if (r.contoComune) out.push({ id: nuovoId(), data, conto: 'U', tipo: 'conto_comune', importo: -r.contoComune, descrizione: 'Tredicesima: quota al conto comune', alloc: {}, nota: '', creato: base + 1 });
+    return out;
+  }
+  function differenzeExtra(prop, scelta) {
+    const voci = ['contoComune', 'viaggi', 'liquidita', 'sic', 'vita', 'fire'], nomi = { contoComune: 'conto comune', viaggi: 'fondo viaggi', liquidita: 'liquidità', sic: 'sicurezza', vita: 'vita', fire: 'FIRE' };
+    return voci.filter(v => (prop[v] || 0) !== (scelta[v] || 0)).map(v => nomi[v] + ' ' + euro(prop[v] || 0) + ' → ' + euro(scelta[v] || 0));
+  }
+
+  /* ---------- importazione estratto conto ---------- */
+  const norm = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
+  function trovaIntestazione(righe) {
+    for (let i = 0; i < Math.min(righe.length, 40); i++) {
+      const r = (righe[i] || []).map(norm);
+      const hasData = r.some(c => /^data|data (operazione|contabile|registrazione)|^date/.test(c));
+      const hasImp = r.some(c => /importo|dare|avere|entrate|uscite|addebit|accredit|amount/.test(c));
+      if (hasData && hasImp) return i;
+    }
+    return -1;
+  }
+  function mappaAutomatica(righe) {
+    const h = trovaIntestazione(righe); if (h < 0) return null;
+    const r = righe[h].map(norm), idx = re => r.findIndex(c => re.test(c));
+    const m = { riga: h, data: idx(/^data( operazione| contabile| registrazione)?$|^data$/), descrizione: idx(/descrizion|causale|dettagli|operazione$|movimento/), importo: idx(/^importo|amount/), dare: idx(/^dare|uscite|addebit/), avere: idx(/^avere|entrate|accredit/) };
+    if (m.data < 0) m.data = idx(/data/);
+    if (m.descrizione < 0) m.descrizione = r.findIndex((c, i) => i !== m.data && /descr|causal/.test(c));
+    return m;
+  }
+  function leggiRighe(righe, mappa) {
+    const out = [];
+    for (let i = mappa.riga + 1; i < righe.length; i++) {
+      const r = righe[i] || []; const data = dataDa(r[mappa.data]); if (!data) continue;
+      let imp = null;
+      if (mappa.importo >= 0 && r[mappa.importo] !== '' && r[mappa.importo] != null) imp = centesimi(r[mappa.importo]);
+      else {
+        const da = mappa.dare >= 0 ? centesimi(r[mappa.dare]) : null, av = mappa.avere >= 0 ? centesimi(r[mappa.avere]) : null;
+        if (da || av) imp = (av ? Math.abs(av) : 0) - (da ? Math.abs(da) : 0);
+      }
+      if (imp == null || imp === 0) continue;
+      const descrizione = String(r[mappa.descrizione] == null ? '' : r[mappa.descrizione]).replace(/\s+/g, ' ').trim();
+      out.push({ data, descrizione, importo: imp, riga: i });
+    }
+    return out;
+  }
+  const chiaveRiga = r => r.data + '|' + r.importo + '|' + norm(r.descrizione).slice(0, 60);
+  function applicaRegole(riga, regole) {
+    const d = norm(riga.descrizione);
+    for (const g of regole || []) {
+      if (g.segno === 'entrata' && riga.importo < 0) continue;
+      if (g.segno === 'uscita' && riga.importo > 0) continue;
+      if (g.importo != null && Math.abs(riga.importo) !== g.importo) continue;
+      let ok = false; try { ok = new RegExp(g.cerca, 'i').test(d); } catch (e) { ok = d.includes(norm(g.cerca)); }
+      if (ok) return g;
+    }
+    return null;
+  }
+  function analizzaImport(dati, righe) {
+    const usati = new Set();
+    return righe.map(r => {
+      const chiave = chiaveRiga(r);
+      const gia = dati.movimenti.find(m => m.chiave === chiave);
+      if (gia) return { riga: r, chiave, stato: 'importato', movimento: gia };
+      const cand = dati.movimenti.find(m => !usati.has(m.id) && !m.chiave && m.conto === 'U' && m.importo === r.importo && Math.abs(giorniTra(m.data, r.data)) <= 3);
+      if (cand) { usati.add(cand.id); return { riga: r, chiave, stato: 'registrato', movimento: cand }; }
+      const g = applicaRegole(r, dati.regole);
+      return { riga: r, chiave, stato: 'nuovo', regola: g, proposta: propostaDaRiga(dati, r, g) };
+    });
+  }
+  function propostaDaRiga(dati, r, g) {
+    const tipo = g ? g.tipo : (r.importo > 0 ? 'entrata' : 'spesa');
+    const m = { tipo, fondo: g && g.fondo || '', categoria: g && g.categoria || '' };
+    if (tipo === 'bonifico_fineco') m.fineco = { pac: -r.importo, sic: 0, vita: 0, fire: 0 };
+    return m;
+  }
+  function movimentiDaImport(dati, voce) {
+    const r = voce.riga, pr = voce.proposta, base = Date.now();
+    const m = { id: nuovoId(), data: r.data, conto: 'U', tipo: pr.tipo, importo: r.importo, descrizione: r.descrizione, alloc: {}, categoria: pr.categoria || '', nota: '', chiave: voce.chiave, creato: base };
+    if (pr.fondo) m.alloc[pr.fondo] = r.importo;
+    if (pr.tipo === 'bonifico_fineco') {
+      m.fineco = Object.assign({ pac: 0, sic: 0, vita: 0, fire: 0 }, pr.fineco);
+      const st = saldi(dati, r.data).fondi;
+      // le parti sicurezza/vita/FIRE escono prima dai soldi già in attesa
+      const fromSic = Math.min(m.fineco.sic, st.fin_sic || 0), fromVita = Math.min(m.fineco.vita, st.fin_vita || 0), fromFire = Math.min(m.fineco.fire, st.fin_fire || 0);
+      if (fromSic) m.alloc.fin_sic = -fromSic; if (fromVita) m.alloc.fin_vita = -fromVita; if (fromFire) m.alloc.fin_fire = -fromFire;
+    }
+    if (pr.tipo === 'prelievo') {
+      const g = nuovoId();
+      m.gruppo = g; m.descrizione = r.descrizione || 'Prelievo contanti';
+      return [m, { id: nuovoId(), data: r.data, conto: 'C', tipo: 'prelievo', importo: -r.importo, descrizione: 'Contanti dal prelievo', alloc: {}, nota: '', gruppo: g, creato: base + 1 }];
+    }
+    return [m];
+  }
+
+  /* ---------- scadenze e proiezione dei fondi ---------- */
+  function proiezione(dati, da, mesi) {
+    const p = dati.parametri, s = saldi(dati, da), fine = addMesi(da, mesi || 12), eventi = [];
+    for (const f of p.fondi) if (f.mensile) {
+      let d = dataNelMese(meseDi(da), p.giornoStipendio); if (d <= da) d = dataNelMese(meseSucc(meseDi(d)), p.giornoStipendio);
+      while (d <= fine) { eventi.push({ data: d, fondo: f.id, importo: f.mensile, tipo: 'acc', ord: 1 }); d = dataNelMese(meseSucc(meseDi(d)), p.giornoStipendio); }
+    }
+    for (const sc of p.scadenze || []) for (const md of sc.date || []) {
+      for (let a = +da.slice(0, 4); a <= +fine.slice(0, 4); a++) { const d = a + '-' + md; if (d > da && d <= fine) eventi.push({ data: d, fondo: sc.fondo, importo: -sc.importo, tipo: 'scad', nome: sc.nome, ord: 0 }); }
+    }
+    eventi.sort((a, b) => a.data < b.data ? -1 : a.data > b.data ? 1 : a.ord - b.ord);
+    const saldo = Object.assign({}, s.fondi), out = [];
+    for (const e of eventi) {
+      const f = p.fondi.find(x => x.id === e.fondo); if (!f) continue;
+      if (e.tipo === 'acc' && f.tetto != null) e.importo = Math.max(0, Math.min(e.importo, f.tetto - saldo[f.id]));
+      const prima = saldo[f.id] || 0; saldo[f.id] = prima + e.importo;
+      if (e.tipo === 'scad') out.push({ data: e.data, nome: e.nome, fondo: f.id, fondoNome: f.nome, importo: -e.importo, prima, dopo: saldo[f.id], ok: saldo[f.id] >= 0 });
+    }
+    return { scadenze: out, saldoFinale: saldo };
+  }
+
+  /* ---------- bilancio mensile previsto (Impostazioni) ---------- */
+  function bilancioPrevisto(dati) {
+    const p = dati.parametri, f = p.fineco, st = statoFineco(dati);
+    const entrate = p.entrate.reduce((a, e) => a + (e.importo || 0), 0);
+    const cc = p.contoComune.bonifico + p.contoComune.contanti;
+    const fin = st.pieno ? f.pacPieno : f.pacRiempimento + f.quotaSicurezza;
+    const fondi = p.fondi.reduce((a, x) => a + (x.mensile || 0), 0);
+    return { entrate, contoComune: cc, fineco: fin, fondi, liquidita: entrate - cc - fin - fondi };
+  }
+
+  /* ---------- storico per mese ---------- */
+  function storico(dati) {
+    const p = dati.parametri, movs = ordina(dati.movimenti); if (!movs.length) return [];
+    const mesi = []; let m = meseDi(movs[0].data); const ult = meseDi(movs[movs.length - 1].data);
+    while (m <= ult) { mesi.push(m); m = meseSucc(m); }
+    return mesi.map(mm => {
+      const r = { mese: mm, entrate: 0, stipendio: 0, coaching: 0, extra: 0, uscite: 0, spesePerFondo: {}, spesePerCategoria: {}, contoComune: 0, fineco: 0, finecoPac: 0, finecoRisparmio: 0 };
+      for (const x of movs) {
+        if (meseDi(x.data) !== mm || INTERNI.includes(x.tipo) || x.tipo === 'prelievo' || x.tipo === 'partenza' || x.tipo === 'rettifica') continue;
+        if (x.importo > 0) { r.entrate += x.importo; if (x.tipo === 'stipendio') r.stipendio += x.importo; else if (x.tipo === 'coaching') r.coaching += x.importo; else r.extra += x.importo; continue; }
+        if (x.tipo === 'conto_comune') { r.contoComune -= x.importo; continue; }
+        if (x.tipo === 'bonifico_fineco') { r.fineco -= x.importo; const b = x.fineco || {}; r.finecoPac += (b.pac || 0) + (b.fire || 0); r.finecoRisparmio += (b.sic || 0) + (b.vita || 0); continue; }
+        r.uscite -= x.importo;
+        const daFondi = Object.entries(x.alloc || {}).filter(([f]) => !f.startsWith('fin_'));
+        let resto = -x.importo;
+        for (const [f, v] of daFondi) { r.spesePerFondo[f] = (r.spesePerFondo[f] || 0) - v; resto += v; }
+        if (resto) { const c = x.categoria || 'Senza categoria'; r.spesePerCategoria[c] = (r.spesePerCategoria[c] || 0) + resto; }
+      }
+      const s = saldi(dati, dataNelMese(mm, 31));
+      r.saldoU = s.U; r.saldoC = s.C; r.liqU = s.liqU; r.liqC = s.liqC; r.fondi = s.fondi;
+      return r;
+    });
+  }
+
+  /* ---------- partenza ---------- */
+  function movimentiPartenza(dati, data, saldoU, contanti, saldiFondi) {
+    const p = dati.parametri, base = Date.now(), allocU = {}, allocC = {};
+    for (const [f, v] of Object.entries(saldiFondi || {})) { if (!v) continue; (contoFondo(p, f) === 'C' ? allocC : allocU)[f] = v; }
+    const out = [];
+    out.push({ id: nuovoId(), data, conto: 'U', tipo: 'partenza', importo: saldoU, descrizione: 'Saldo di partenza conto U', alloc: allocU, nota: '', creato: base });
+    out.push({ id: nuovoId(), data, conto: 'C', tipo: 'partenza', importo: contanti, descrizione: 'Contanti di partenza', alloc: allocC, nota: '', creato: base + 1 });
+    return out;
+  }
+
+  /* ---------- controlli generali ---------- */
+  function controlli(dati) {
+    const p = dati.parametri, out = [], s = saldi(dati);
+    for (const m of dati.movimenti) { const e = controllaMovimento(p, m); if (e.length) out.push({ livello: 'bad', testo: 'Movimento del ' + m.data + ' (' + (m.descrizione || TIPI[m.tipo]) + '): ' + e.join('; ') }); }
+    for (const f of tuttiFondi(p)) if ((s.fondi[f.id] || 0) < 0) out.push({ livello: 'warn', testo: 'Il fondo ' + f.nome + ' è sotto zero (' + euro(s.fondi[f.id]) + '): la spesa in più va coperta con la liquidità (regola 1 dei fondi) con uno spostamento.' });
+    if (s.liqU < 0) out.push({ livello: 'bad', testo: 'Liquidità libera del conto U sotto zero: ' + euro(s.liqU) + '.' });
+    if (s.liqC < 0) out.push({ livello: 'warn', testo: 'Liquidità in contanti sotto zero: ' + euro(s.liqC) + '.' });
+    const gruppi = {}; dati.movimenti.filter(m => m.gruppo).forEach(m => (gruppi[m.gruppo] = gruppi[m.gruppo] || []).push(m));
+    for (const [g, ms] of Object.entries(gruppi)) if (ms.reduce((a, m) => a + m.importo, 0) !== 0) out.push({ livello: 'bad', testo: 'Prelievo del ' + ms[0].data + ': le due metà (conto U e contanti) non coincidono.' });
+    return out;
+  }
+
+  return { TECNICI, TIPI, INTERNI, oggi, addGiorni, addMesi, giorniTra, meseDi, dataNelMese, meseSucc, mesePrec, euro, centesimi, dataDa, nuovoId,
+    parametriPredefiniti, regolePredefinite, datiVuoti, tuttiFondi, fondoById, contoFondo, ordina, saldi, controllaMovimento,
+    statoFineco, cascataRisparmio, pianoFineco, movimentoBonifico, accantonamenti, chiusura, movimentoAvanzo, pianoStipendio, movimentiStipendio,
+    calcolaB, calcolaC, movimentiExtra, differenzeExtra, trovaIntestazione, mappaAutomatica, leggiRighe, chiaveRiga, applicaRegole, analizzaImport, propostaDaRiga, movimentiDaImport,
+    proiezione, bilancioPrevisto, storico, movimentiPartenza, controlli };
+})();
+
+</script>
+<script>
+"use strict";
+const VERSIONE = '1.1';
+const M = Motore, E = M.euro;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const it = d => d ? d.split('-').reverse().join('/') : '';
+const itBreve = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) : '';
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const nomeMese = m => MESI[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4);
+const eIn = c => c == null ? '' : (c / 100).toFixed(2).replace('.', ',');
+const leggiEuro = v => { const c = M.centesimi(v); return c == null ? 0 : c; };
+const COLORI = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)', 'var(--c7)'];
+const colFondo = (p, id) => colFondoV11(id);
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
+function prova(fn) { try { return fn(); } catch (e) { return null; } }
+
+/* ================= ARCHIVIO (Firebase oppure prova locale) ================= */
+const CFG = window.FIREBASE_CONFIG || null;
+const LOCALE = !CFG || !CFG.apiKey || /INSERISCI/i.test(CFG.apiKey);
+const CHIAVE_LOCALE = 'finanze-fd-v1';
+let D = null, UTENTE = null, db = null;
+
+const Archivio = {
+  async carica() {
+    if (LOCALE) {
+      const t = prova(() => localStorage.getItem(CHIAVE_LOCALE));
+      D = t ? JSON.parse(t) : M.datiVuoti();
+      normalizza(); return;
+    }
+    const [p, imp, mov, chi, dia] = await Promise.all([
+      db.doc('config/parametri').get(), db.doc('config/import').get(),
+      db.collection('movimenti').get(), db.collection('chiusure').get(), db.collection('diario').get()]);
+    D = M.datiVuoti();
+    if (p.exists) D.parametri = p.data().parametri;
+    if (imp.exists) { D.regole = imp.data().regole || D.regole; D.mappa = imp.data().mappa || null; }
+    D.movimenti = mov.docs.map(d => d.data());
+    chi.docs.forEach(d => D.chiusure[d.id] = d.data());
+    D.diario = dia.docs.map(d => d.data());
+    if (!p.exists) await this.parametri();
+    normalizza();
+  },
+  _locale() { const ok = prova(() => { localStorage.setItem(CHIAVE_LOCALE, JSON.stringify(D)); return true; }); if (!ok) toast('Attenzione: il browser non salva i dati di prova.'); },
+  async movimenti(lista) {
+    for (const m of lista) { m.modificato = Date.now(); m.creato = m.creato || Date.now(); const i = D.movimenti.findIndex(x => x.id === m.id); if (i >= 0) D.movimenti[i] = m; else D.movimenti.push(m); }
+    if (LOCALE) return this._locale();
+    for (let i = 0; i < lista.length; i += 400) { const b = db.batch(); lista.slice(i, i + 400).forEach(m => b.set(db.collection('movimenti').doc(m.id), pulito(m))); await b.commit(); }
+  },
+  async elimina(ids) {
+    D.movimenti = D.movimenti.filter(m => !ids.includes(m.id));
+    if (LOCALE) return this._locale();
+    const b = db.batch(); ids.forEach(id => b.delete(db.collection('movimenti').doc(id))); await b.commit();
+  },
+  async parametri() { if (LOCALE) return this._locale(); await db.doc('config/parametri').set({ parametri: pulito(D.parametri), aggiornato: Date.now() }); },
+  async importazione() { if (LOCALE) return this._locale(); await db.doc('config/import').set({ regole: pulito(D.regole), mappa: D.mappa ? pulito(D.mappa) : null }); },
+  async chiusura(c) { D.chiusure[c.mese] = c; if (LOCALE) return this._locale(); await db.collection('chiusure').doc(c.mese).set(pulito(c)); },
+  async eliminaChiusura(mese) { delete D.chiusure[mese]; if (LOCALE) return this._locale(); await db.collection('chiusure').doc(mese).delete(); },
+  async diario(v) { v.id = v.id || M.nuovoId(); const i = D.diario.findIndex(x => x.id === v.id); if (i >= 0) D.diario[i] = v; else D.diario.push(v); if (LOCALE) return this._locale(); await db.collection('diario').doc(v.id).set(pulito(v)); },
+  async eliminaDiario(id) { D.diario = D.diario.filter(x => x.id !== id); if (LOCALE) return this._locale(); await db.collection('diario').doc(id).delete(); },
+  async sostituisci(nuovo) {
+    if (!LOCALE) {
+      for (const col of ['movimenti', 'chiusure', 'diario']) {
+        const snap = await db.collection(col).get();
+        for (let i = 0; i < snap.docs.length; i += 400) { const b = db.batch(); snap.docs.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit(); }
+      }
+    }
+    D = nuovo; normalizza();
+    if (LOCALE) return this._locale();
+    await this.parametri(); await this.importazione();
+    const movs = D.movimenti; D.movimenti = []; await this.movimenti(movs);
+    for (const c of Object.values(D.chiusure)) await db.collection('chiusure').doc(c.mese).set(pulito(c));
+    for (const v of D.diario) await db.collection('diario').doc(v.id).set(pulito(v));
+  },
+};
+function pulito(o) { return JSON.parse(JSON.stringify(o)); }
+function normalizza() {
+  const base = M.datiVuoti();
+  D.parametri = Object.assign(base.parametri, D.parametri || {});
+  D.parametri.fineco = Object.assign(M.parametriPredefiniti().fineco, D.parametri.fineco || {});
+  D.parametri.contoComune = Object.assign(M.parametriPredefiniti().contoComune, D.parametri.contoComune || {});
+  D.regole = D.regole || base.regole; D.movimenti = D.movimenti || []; D.chiusure = D.chiusure || {}; D.diario = D.diario || [];
+}
+async function salva(fn, msg) {
+  try { await fn(); if (msg) toast(msg); }
+  catch (e) { console.error(e); alert('Salvataggio non riuscito: ' + (e.message || e) + '\nControlla la connessione e riprova.'); }
+  render();
+}
+
+/* ================= STATO DELL'INTERFACCIA ================= */
+const TABS = [['panoramica', 'Home'], ['mese', 'Il mese'], ['movimenti', 'Movimenti'], ['importa', 'Importa'], ['fondi', 'Fondi'], ['extra', 'Somme extra'], ['storico', 'Storico'], ['impostazioni', 'Impostazioni']];
+const S = { tab: 'panoramica', altro: false, nascondi: !!prova(() => localStorage.getItem('finanze-nascondi')), periodo: 'mese', f: { mese: '', conto: '', tipo: '', fondo: '', testo: '', verso: '' }, imp: null, extra: null, bozza: null, meseCh: null, ch: { banca: '', contanti: '' }, st: {}, mostra: 60 };
+
+/* ================= AVVIO E LOGIN ================= */
+function caricaScript(src) { return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('impossibile caricare ' + src)); document.head.appendChild(s); }); }
+async function avvia() {
+  prova(() => { const t = localStorage.getItem('finanze-tema'); if (t) document.documentElement.dataset.theme = t; });
+  if (LOCALE) {
+    const b = $('#banner'); b.hidden = false; b.innerHTML = '<div>Modalità prova: i dati restano solo in questo browser. Per usare Firebase compila firebase-config.js (guida, passo 4).</div>';
+    await Archivio.carica(); render(); return;
+  }
+  try {
+    await caricaScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+    await caricaScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+    await caricaScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+  } catch (e) { schermataLogin('Non riesco a caricare Firebase: controlla la connessione.'); return; }
+  firebase.initializeApp(CFG); db = firebase.firestore();
+  try { await firebase.auth().getRedirectResult(); } catch (e) { }
+  firebase.auth().onAuthStateChanged(async u => {
+    if (!u) { UTENTE = null; schermataLogin(); return; }
+    if ((u.email || '').toLowerCase() !== String(window.EMAIL_AUTORIZZATA || '').toLowerCase()) {
+      await firebase.auth().signOut(); schermataLogin('L\'account ' + u.email + ' non è autorizzato.'); return;
+    }
+    UTENTE = u;
+    try { await Archivio.carica(); render(); }
+    catch (e) { console.error(e); schermataLogin('Errore nel leggere i dati: ' + (e.message || e) + '. Controlla le regole Firestore (guida, passo 5).'); }
+  });
+}
+function schermataLogin(msg) {
+  $('#app').innerHTML = `<div class="login panel"><div class="logo"><i>F€</i></div><h1>Finanze F.</h1><p class="hint">Entrate, fondi e conto U.</p>
+    ${msg ? `<div class="alert bad">${esc(msg)}</div>` : ''}
+    <button class="btn primary" data-az="login">Entra con Google</button></div>`;
+}
+async function login() {
+  const pr = new firebase.auth.GoogleAuthProvider();
+  try { await firebase.auth().signInWithPopup(pr); }
+  catch (e) { if (/popup|operation-not-supported|cancelled/.test(e.code || '')) await firebase.auth().signInWithRedirect(pr); else schermataLogin(e.message); }
+}
+
+/* ================= RENDER (v1.1) ================= */
+const ICONE = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
+  mese: '<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="M8 14h3"/>',
+  lista: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+  fondi: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M16 13.5h2"/>',
+  altro: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+  importa: '<path d="M12 15V3M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+  extra: '<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.4 9.3l6-.7z"/>',
+  storico: '<path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/>',
+  impostazioni: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  occhio: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  occhioNo: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.2-.9"/>',
+  tema: '<path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/>',
+  piu: '<path d="M12 5v14M5 12h14"/>', chev: '<path d="m9 6 6 6-6 6"/>', cerca: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+  auto: '<path d="M4 16v-3.5L6.2 7.5A2 2 0 0 1 8 6.3h8a2 2 0 0 1 1.8 1.2l2.2 5V16z"/><path d="M6.5 16v2.5M17.5 16v2.5M4.5 12.5h15"/>',
+  scooter: '<circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h5l2-6h-4M15.5 11 14 5h3M4 13h5"/>',
+  salute: '<path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.3 4.5 7.4 4.5c2 0 3.6 1.1 4.6 2.7 1-1.6 2.6-2.7 4.6-2.7 3.1 0 5.4 2.9 4.4 6.2C19.5 15.4 12 20 12 20z"/>',
+  museo: '<path d="M3 20.5h18M5 17.5h14M6 17.5v-7M10 17.5v-7M14 17.5v-7M18 17.5v-7M2.5 9 12 3.5 21.5 9z"/>',
+  aereo: '<path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4.5-4.5"/>',
+  borsa: '<path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>',
+  scudo: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>',
+  casa: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>',
+  crescita: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  entra: '<path d="M12 4v14M6 12l6 6 6-6"/>', esce: '<path d="M12 20V6M6 12l6-6 6 6"/>',
+  contanti: '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/>',
+  scambio: '<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+  carburante: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 8h6M14 9h2a2 2 0 0 1 2 2v5.5a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
+  svago: '<path d="M7 3h10l-1.2 7.2a3.9 3.9 0 0 1-7.6 0zM12 14v7M8 21h8"/>',
+  regalo: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C10 4 6.5 4.5 6.5 6.5S10 8 12 8zm0 0c2-4 5.5-3.5 5.5-1.5S14 8 12 8z"/>',
+  telefono: '<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/>',
+  maglia: '<path d="M8 3 4 5.5 2.5 10l3 1.5V21h13v-9.5l3-1.5L20 5.5 16 3a4 4 0 0 1-8 0z"/>',
+  moneta: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2a3 3 0 0 0-5 2.8 3 3 0 0 0 5 2.8M8 11h4M8 13h4"/>',
+  carrello: '<circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M3 4h2l2.4 11h10.4l2.2-8H6.2"/>',
+  valigetta: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/>',
+  peso: '<path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/>',
+  cuore: '<path d="M3 10.5 12 3l9 7.5V20H3z"/><path d="M12 17s-3.5-2-3.5-4.3a1.8 1.8 0 0 1 3.5-.7 1.8 1.8 0 0 1 3.5.7C15.5 15 12 17 12 17z"/>',
+  salvadanaio: '<path d="M5 11.5a7 6 0 0 1 12.5-3.7H20l-.5 3.4 1.5 1-1 3h-2.5a7 7 0 0 1-2 1.8V19h-3v-1.4a8 8 0 0 1-2 0V19h-3v-2.2A6 6 0 0 1 5 11.5z"/>',
+  matita: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', bandiera: '<path d="M5 21V4h11l-2 4 2 4H5"/>',
+  punti: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+  calendario: '<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>',
+  banca: '<path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/>',
+};
+const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONE[n] || ICONE.punti}</svg>`;
+const icona = (st, sm) => `<span class="ic ${st[1]} ${sm ? 'sm' : ''}">${ico(st[0])}</span>`;
+const STILE_FONDO = { auto: ['auto', 'blue'], scooter: ['scooter', 'orange'], sanitario: ['salute', 'red'], museo: ['museo', 'purple'], viaggi: ['aereo', 'teal'], zizi: ['borsa', 'amber'], fin_sic: ['scudo', 'green'], fin_vita: ['casa', 'blue'], fin_fire: ['crescita', 'green'] };
+const TINTE = ['blue', 'orange', 'red', 'purple', 'teal', 'amber', 'pink', 'green', 'slate'];
+function stileFondo(id) { if (STILE_FONDO[id]) return STILE_FONDO[id]; const i = D.parametri.fondi.findIndex(f => f.id === id); return ['salvadanaio', TINTE[(i < 0 ? 8 : i) % TINTE.length]]; }
+function stileCategoria(c) {
+  const s = (c || '').toLowerCase();
+  if (/carbur/.test(s)) return ['carburante', 'orange']; if (/svago|cene|ristor/.test(s)) return ['svago', 'pink']; if (/viagg/.test(s)) return ['aereo', 'teal'];
+  if (/regal/.test(s)) return ['regalo', 'red']; if (/telef/.test(s)) return ['telefono', 'blue']; if (/abbigl|vestit/.test(s)) return ['maglia', 'purple'];
+  if (/casa|person/.test(s)) return ['casa', 'green']; if (/crypto|cripto/.test(s)) return ['moneta', 'amber']; if (/aliment|super/.test(s)) return ['carrello', 'green'];
+  return ['punti', 'slate'];
+}
+const STILE_TIPO = { partenza: ['bandiera', 'slate'], stipendio: ['valigetta', 'green'], coaching: ['peso', 'teal'], entrata: ['entra', 'green'], tredicesima: ['regalo', 'green'], straordinaria: ['extra', 'amber'], spesa: ['carrello', 'slate'], conto_comune: ['cuore', 'pink'], bonifico_fineco: ['crescita', 'green'], accantonamento: ['salvadanaio', 'purple'], giroconto_fondi: ['scambio', 'slate'], prelievo: ['contanti', 'amber'], rettifica: ['matita', 'slate'] };
+function stileMov(m) {
+  const f = Object.keys(m.alloc || {}).find(k => !k.startsWith('fin_') && m.alloc[k]);
+  if (m.tipo === 'spesa' && f) return stileFondo(f);
+  if (m.tipo === 'spesa' && m.categoria) return stileCategoria(m.categoria);
+  return STILE_TIPO[m.tipo] || ['punti', 'slate'];
+}
+const colFondoV11 = id => 'var(--t-' + stileFondo(id)[1] + ')';
+const NAV_M = [['panoramica', 'Home', 'home'], ['mese', 'Il mese', 'mese'], ['movimenti', 'Movimenti', 'lista'], ['fondi', 'Fondi', 'fondi']];
+const ALTRO = [['importa', 'Importa estratto', 'importa', 'Estratto UniCredit, CSV o Excel'], ['extra', 'Somme extra', 'extra', 'Tredicesima, straordinarie, diario'], ['storico', 'Storico', 'storico', 'Grafici, bonifici a Fineco, chiusure'], ['impostazioni', 'Impostazioni', 'impostazioni', 'Parametri, backup, export']];
+function saluto() { const h = new Date().getHours(); return h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera'; }
+function nomeUtente() { return (D && D.parametri.nome) || (UTENTE && UTENTE.displayName || '').split(' ')[0] || ''; }
+const iniziale = () => (nomeUtente() || 'F')[0].toUpperCase();
+const N = v => S.nascondi ? '••••' : E(v);
+
+function render() {
+  if (!D) return;
+  const y = window.scrollY, inAltro = ALTRO.some(a => a[0] === S.tab), tit = (TABS.find(t => t[0] === S.tab) || [])[1];
+  $('#app').innerHTML = `
+  <header class="topbar"><div class="topbar-in">
+    <div class="logo"><i>F€</i><span class="hide-m">Finanze F.</span><span class="only-m">${S.tab === 'panoramica' ? 'Finanze F.' : esc(tit)}</span></div>
+    <nav class="pills">${TABS.map(([k, n]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${n}</button>`).join('')}</nav>
+    <span class="spacer"></span>
+    <button class="icobtn" data-az="tema" title="Tema chiaro o scuro" aria-label="Tema chiaro o scuro">${ico('tema')}</button>
+    <button class="avatar" data-tab="impostazioni" title="${esc(UTENTE ? UTENTE.email : 'Impostazioni')}" style="border:0;cursor:pointer">${esc(iniziale())}</button>
+  </div></header>
+  <main>${VISTE[S.tab]()}</main>
+  <nav class="bottomnav">${NAV_M.map(([k, n, i]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${ico(i)}<span>${n}</span></button>`).join('')}<button data-az="altro" ${inAltro ? 'aria-current="page"' : ''}>${ico('altro')}<span>Altro</span></button></nav>
+  ${S.altro ? `<div class="sheet-bg" data-az="chiudiAltro"><div class="sheet" data-stop="1"><div class="grab"></div>${ALTRO.map(([k, n, i, d]) => `<button class="menu-row" data-tab="${k}">${icona([i, 'green'])}<span><b>${n}</b><br><small>${d}</small></span><span class="spacer"></span><span class="chev">${ico('chev')}</span></button>`).join('')}</div></div>` : ''}`;
+  if (S._mantieni) window.scrollTo(0, y); S._mantieni = false;
+}
+const rimani = () => { S._mantieni = true; };
+
+/* ---------- elementi comuni ---------- */
+function prossimaData(giorno, da) { da = da || M.oggi(); let d = M.dataNelMese(M.meseDi(da), giorno); if (d < da) d = M.dataNelMese(M.meseSucc(M.meseDi(da)), giorno); return d; }
+function nomeFondo(id) { const f = M.fondoById(D.parametri, id); return f ? f.nome : id; }
+function rigaMov(m, conData) {
+  const fondiTxt = Object.entries(m.alloc || {}).filter(([, v]) => v).map(([f]) => nomeFondo(f));
+  const sotto = [M.TIPI[m.tipo] || m.tipo, m.categoria, fondiTxt.join(', '), m.conto === 'C' ? 'contanti' : ''].filter(Boolean).join(' · ');
+  const spost = Object.values(m.alloc || {}).filter(v => v > 0).reduce((a, b) => a + b, 0);
+  const amt = m.importo ? `<span class="${m.importo > 0 ? 'pos' : ''}">${E(m.importo, true)}</span>` : `<span class="mut">${spost ? E(spost) : '—'}</span>`;
+  const sub = [conData ? itBreve(m.data) : '', m.importo ? '' : 'interno', m.chiave ? '✓ estratto' : ''].filter(Boolean).join(' · ');
+  return `<button class="mrow" data-az="apriMov" data-id="${m.id}">${icona(stileMov(m))}<span class="t"><b>${esc(m.descrizione || M.TIPI[m.tipo])}</b><small>${esc(sotto)}</small></span><span class="a">${amt}${sub ? `<small class="mut">${sub}</small>` : ''}</span></button>`;
+}
+function etichettaGiorno(d) {
+  const o = M.oggi();
+  if (d === o) return 'Oggi'; if (d === M.addGiorni(o, -1)) return 'Ieri'; if (d === M.addGiorni(o, 1)) return 'Domani';
+  const op = { weekday: 'long', day: 'numeric', month: 'long' }; if (d.slice(0, 4) !== o.slice(0, 4)) op.year = 'numeric';
+  return new Date(d + 'T12:00:00').toLocaleDateString('it-IT', op);
+}
+function listaMov(movs) { let h = '', g = null; for (const m of movs) { if (m.data !== g) { g = m.data; h += `<div class="mday">${etichettaGiorno(g)}</div>`; } h += rigaMov(m, false); } return `<div class="mlist">${h}</div>`; }
+function cardFondo(f, s, prossima) {
+  const v = s.fondi[f.id] || 0, st = stileFondo(f.id);
+  let pct = null, nota = f.mensile ? E(f.mensile) + '/mese' : 'nessuna quota';
+  if (f.tetto) { pct = v / f.tetto * 100; nota += ' · tetto ' + E(f.tetto); }
+  else if (prossima && prossima.importo) { pct = v / prossima.importo * 100; nota = itBreve(prossima.data) + ': ' + E(prossima.importo); }
+  return `<div class="fund fg-${st[1]}"><div class="top">${icona(st, true)}<span class="fund-name">${esc(f.nome)}</span></div>
+    <div class="fund-bal ${v < 0 ? 'red' : ''}">${N(v)}</div>
+    ${pct != null ? `<div class="bar" title="${prossima && !f.tetto ? esc(prossima.nome) : 'tetto'}"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>` : ''}
+    <div class="fund-meta"><span>${esc(nota)}</span>${f.conto === 'C' ? '<span>contanti</span>' : ''}</div></div>`;
+}
+function alerts(lista) { return lista.length ? `<div class="alerts">${lista.map(a => `<div class="alert ${a.livello || ''}"><div>${a.html || esc(a.testo)}</div></div>`).join('')}</div>` : ''; }
+function boxData(d) { return `<span class="d"><b>${+d.slice(8)}</b><span>${MESI[+d.slice(5, 7) - 1].slice(0, 3)}</span></span>`; }
+function barreMini(dati) {
+  const W = 320, H = 130, pb = 18, pt = 18, n = dati.length; if (!n) return '';
+  const max = Math.max(1, ...dati.map(d => d.v)) * 1.08, gw = W / n, bw = Math.min(30, gw * .56);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="spese per mese">`;
+  dati.forEach((d, i) => {
+    const h = Math.max(3, (H - pb - pt) * d.v / max), x = i * gw + (gw - bw) / 2, yy = H - pb - h, ult = i === n - 1;
+    s += `<rect x="${x}" y="${yy}" width="${bw}" height="${h}" rx="${Math.min(8, bw / 2)}" fill="${ult ? 'var(--accent)' : 'color-mix(in srgb,var(--accent) 26%,transparent)'}"><title>${d.lab}: ${E(d.v)}</title></rect><text x="${x + bw / 2}" y="${H - 4}" text-anchor="middle">${d.lab}</text>`;
+    if (ult) s += `<text x="${x + bw / 2}" y="${yy - 6}" text-anchor="middle" style="fill:var(--ink);font-weight:800">${Math.round(d.v / 100).toLocaleString('it-IT')} €</text>`;
+  });
+  return s + '</svg>';
+}
+function ciambella(voci) {
+  const tot = voci.reduce((a, b) => a + b.v, 0); if (!tot) return '<p class="hint">Nessuna uscita nel periodo.</p>';
+  const R = 54, C = 2 * Math.PI * R; let off = 0, arcs = '';
+  voci.forEach(x => { const l = C * x.v / tot; arcs += `<circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--t-${x.c})" stroke-width="18" stroke-dasharray="${Math.max(0.01, l - 1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${esc(x.n)}: ${E(x.v)}</title></circle>`; off += l; });
+  return `<div class="donut"><svg viewBox="0 0 140 140" width="172" height="172" role="img" aria-label="ripartizione delle uscite"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--sunk)" stroke-width="18"/>${arcs}
+    <text x="70" y="68" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:800">${Math.round(tot / 100).toLocaleString('it-IT')} €</text><text x="70" y="85" text-anchor="middle">uscite</text></svg>
+    <ul>${voci.map(x => `<li><i style="background:var(--t-${x.c})"></i><span>${esc(x.n)}</span><span class="p">${Math.round(x.v / tot * 100)}%</span><b>${E(x.v)}</b></li>`).join('')}</ul></div>`;
+}
+
+/* ================= VISTE ================= */
+const VISTE = {};
+
+VISTE.panoramica = () => {
+  const p = D.parametri, s = M.saldi(D), st = M.statoFineco(D), oggi = M.oggi();
+  const haPartenza = D.movimenti.some(m => m.tipo === 'partenza');
+  const d26 = prossimaData(p.giornoChiusura), d27 = prossimaData(p.giornoStipendio), d7 = prossimaData(p.contoComune.giornoContanti);
+  const bonFatto = m => D.movimenti.some(x => x.tipo === 'bonifico_fineco' && M.meseDi(x.data) === m);
+  const fatto27 = bonFatto(M.meseDi(d27));
+  const d27p = fatto27 ? M.dataNelMese(M.meseSucc(M.meseDi(d27)), p.giornoStipendio) : d27;
+  const pf = M.pianoFineco(D, d27p);
+  const av = [];
+  if (!p.contoComune.bonifico && !D.movimenti.length) av.push({ livello: 'info', html: '<b>Primo avvio, passo 1.</b> Importa il file dei dati iniziali (<code>dati-iniziali-finanze.json</code>) in <a href="#" data-tab="impostazioni">Impostazioni → Backup ed export → Importa backup</a>.' });
+  else if (!haPartenza) av.push({ livello: 'info', html: '<b>Primo avvio, passo 2.</b> Inserisci i saldi di partenza (conto U, contanti, fondi) in <a href="#" data-tab="impostazioni">Impostazioni → Saldi di partenza</a>.' });
+  av.push(...M.controlli(D));
+  const pr12 = M.proiezione(D, oggi, 12).scadenze;
+  pr12.filter(x => x.data <= M.addMesi(oggi, 3) && !x.ok).forEach(x => av.push({ livello: 'warn', testo: `${it(x.data)}: ${x.nome} ${E(x.importo)} — il fondo ${x.fondoNome} avrà ${E(x.prima)}, la differenza esce dalla liquidità.` }));
+  if (p.fineco.sicurezzaData && M.giorniTra(p.fineco.sicurezzaData, oggi) > 40) av.push({ livello: 'warn', testo: `Saldo del conto sicurezza aggiornato al ${it(p.fineco.sicurezzaData)}: copialo dall'app investimenti in Impostazioni → Fineco.` });
+  const chiusoMese = D.chiusure[M.meseDi(d26)];
+  const ult = M.ordina(D.movimenti).reverse().slice(0, 6);
+  const attesa = st.attesaSic + st.attesaVita + st.attesaFire, tot = s.U + s.C;
+  const obi = p.fineco.sicurezzaObiettivo || 1, pctSic = Math.round(Math.min(100, Math.max(0, st.sic / obi * 100)));
+  const sto = M.storico(D).slice(-6), cur = sto[sto.length - 1], prev = sto[sto.length - 2];
+  const delta = cur && prev && prev.uscite ? Math.round((cur.uscite - prev.uscite) / prev.uscite * 100) : null;
+  const nome = nomeUtente();
+  return `
+  <div class="hello only-m"><div><small>${saluto()}${nome ? ',' : ''}</small><b>${esc(nome || 'le tue finanze')}</b></div></div>
+  <div class="home"><div class="colA">
+    <section class="hero">
+      <div class="cardart"><span>UNICREDIT</span><i></i><span>CONTO U</span></div>
+      <div class="lab">Saldo totale <button data-az="occhio" aria-label="Mostra o nascondi gli importi">${ico(S.nascondi ? 'occhioNo' : 'occhio')}</button></div>
+      <div class="tot">${N(tot)}</div>
+      <div class="delta">Liquidità libera ${N(s.liqU)}${s.liqU > p.soglia ? ' · oltre la soglia del 26' : ''}</div>
+      <div class="mini"><div><span>Conto U</span><b>${N(s.U)}</b></div><div><span>Contanti</span><b>${N(s.C)}</b></div><div><span>Per Fineco</span><b>${N(attesa)}</b></div></div>
+    </section>
+    <section class="quick">
+      <button data-az="rapido" data-tipo="spesa"><span class="q">${ico('carrello')}</span>Spesa</button>
+      <button data-az="rapido" data-tipo="entrata"><span class="q">${ico('entra')}</span>Entrata</button>
+      <button data-az="rapido" data-tipo="prelievo"><span class="q">${ico('contanti')}</span>Prelievo</button>
+      <button data-tab="importa"><span class="q">${ico('importa')}</span>Estratto</button>
+    </section>
+    ${alerts(av)}
+    <section class="section"><div class="section-head"><h2>I tuoi fondi</h2><button class="link" data-tab="fondi">Vedi tutti ${ico('chev')}</button></div>
+      <div class="funds scroll">${p.fondi.map(f => cardFondo(f, s, pr12.find(x => x.fondo === f.id))).join('')}</div></section>
+    <section class="section"><div class="section-head"><h2>Movimenti recenti</h2><button class="link" data-tab="movimenti">Vedi tutti ${ico('chev')}</button></div>
+      ${ult.length ? listaMov(ult) : '<div class="panel hint">Nessun movimento.</div>'}</section>
+  </div><div class="colB">
+    <section class="section"><div class="section-head"><h2>Questo mese</h2><button class="link" data-tab="mese">Apri ${ico('chev')}</button></div>
+      <div class="panel steps">
+        <div class="step">${boxData(d7)}<div><b>Contanti</b><p class="hint">Lezioni ${E((p.entrate.find(e => e.id === 'lez') || {}).importo || 0)} → ${E(p.contoComune.contanti)} alla cassa del conto comune.</p></div></div>
+        <div class="step ${chiusoMese ? 'done' : ''}">${boxData(d26)}<div><b>Chiusura</b> ${chiusoMese ? '<span class="chip ok">fatta</span>' : ''}<p class="hint">Controllo dei saldi; oltre ${E(p.soglia)} di liquidità c'è l'avanzo A.</p></div></div>
+        <div class="step ${fatto27 ? 'done' : ''}">${boxData(d27)}<div><b>Stipendio e bonifici</b> ${fatto27 ? '<span class="chip ok">fatto</span>' : ''}<p class="hint">${fatto27 ? 'Prossimo ' + itBreve(d27p) + ': ' : ''}conto comune ${E(p.contoComune.bonifico)} · Fineco <b>${E(pf.totale)}</b> · fondi ${E(M.bilancioPrevisto(D).fondi)}</p></div></div>
+      </div></section>
+    <section class="section"><h2>Obiettivi</h2>
+      <div class="panel stack">
+        <div class="goal"><div class="ring" style="--p:${pctSic}"><b>${pctSic}%</b></div><div class="body">
+          <div class="row"><b>Fondo emergenza</b>${st.pieno ? '<span class="chip ok">pieno</span>' : '<span class="chip warn">da riempire</span>'}</div>
+          <span class="hint">${N(st.sic)} di ${E(p.fineco.sicurezzaObiettivo)}${st.attesaSic ? ' · in attesa ' + E(st.attesaSic) : ''}</span></div></div>
+        <div class="goal">${icona(['crescita', 'green'])}<div class="body"><div class="row"><b>Prossimo bonifico</b><b>${E(pf.totale)}</b></div><span class="hint">${esc(pf.regola)}</span></div></div>
+        <div class="goal">${icona(['casa', 'blue'])}<div class="body"><div class="row"><b>Conto vita</b><b>${N(st.vita)}</b></div><span class="hint">${p.fineco.vitaObiettivo ? 'obiettivo ' + E(p.fineco.vitaObiettivo) : 'obiettivo da fissare (regolamento 5.3)'}</span></div></div>
+      </div></section>
+    ${cur ? `<section class="section"><div class="section-head"><h2>Spese</h2><button class="link" data-tab="storico">Storico ${ico('chev')}</button></div>
+      <div class="panel stack"><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="kpi"><span class="lab">Spese di ${nomeMese(cur.mese).split(' ')[0]}</span><span class="val">${E(cur.uscite)}</span></div>
+      ${delta != null ? `<span class="chip ${delta <= 0 ? 'ok' : 'warn'}">${delta <= 0 ? '↓' : '↑'} ${Math.abs(delta)}% sul mese prima</span>` : ''}</div>
+      ${barreMini(sto.map(m => ({ lab: MESI[+m.mese.slice(5) - 1].slice(0, 3), v: m.uscite })))}<p class="hint">Spese dalla liquidità e dai fondi; esclusi conto comune e Fineco.</p></div></section>` : ''}
+  </div></div>`;
+};
+
+/* ---------- Il mese: chiusura del 26, stipendio del 27, contanti del 7 ---------- */
+VISTE.mese = () => {
+  const p = D.parametri, oggi = M.oggi();
+  if (!S.meseCh) { let m = M.meseDi(oggi); if (D.chiusure[m] && +oggi.slice(8) > p.giornoChiusura) m = M.meseSucc(m); S.meseCh = m; }
+  const mese = S.meseCh, chiusa = D.chiusure[mese];
+  const opzMesi = []; for (let i = -3; i <= 1; i++) { const m = M.addMesi(M.meseDi(oggi) + '-01', i).slice(0, 7); opzMesi.push(m); }
+  let htmlCh;
+  if (chiusa) {
+    htmlCh = `<div class="alert ok"><div><b>Chiusura di ${nomeMese(mese)} fatta il ${it(chiusa.data)}.</b> Avanzo A ${E(chiusa.avanzo)}${chiusa.avanzo ? ' → sicurezza ' + E(chiusa.dest.sic) + ', vita ' + E(chiusa.dest.vita) + (chiusa.dest.fire ? ', FIRE ' + E(chiusa.dest.fire) : '') : ''}. Differenza conto U ${chiusa.diffU == null ? '—' : E(chiusa.diffU)}, contanti ${chiusa.diffC == null ? '—' : E(chiusa.diffC)}.</div></div>
+      <div class="row"><button class="btn danger small" data-az="annullaChiusura">Annulla la chiusura</button></div>`;
+  } else {
+    const banca = S.ch.banca === '' ? null : leggiEuro(S.ch.banca), cont = S.ch.contanti === '' ? null : leggiEuro(S.ch.contanti);
+    const ch = M.chiusura(D, mese, banca, cont);
+    const rU = ch.diffU == null ? '<span class="mut">inserisci il saldo</span>' : Math.abs(ch.diffU) <= p.tolleranza ? '<span class="chip ok">torna</span>' : `<span class="chip bad">differenza ${E(ch.diffU, true)}</span>`;
+    const rC = ch.diffC == null ? '<span class="mut">conta i contanti</span>' : Math.abs(ch.diffC) <= p.tolleranza ? '<span class="chip ok">torna</span>' : `<span class="chip bad">differenza ${E(ch.diffC, true)}</span>`;
+    htmlCh = `<div class="form">
+        <label class="f"><span>Saldo UniCredit al ${itBreve(ch.data)}</span><input class="money" type="text" inputmode="decimal" data-ch="banca" value="${esc(S.ch.banca)}" placeholder="dall'app UniCredit"></label>
+        <label class="f"><span>Contanti contati</span><input class="money" type="text" inputmode="decimal" data-ch="contanti" value="${esc(S.ch.contanti)}" placeholder="facoltativo"></label></div>
+      <div class="tablewrap"><table>
+        <tr><th>Controllo</th><th class="n">App</th><th class="n">Reale</th><th>Esito</th></tr>
+        <tr><td>Saldo conto U</td><td class="n">${E(ch.saldi.U)}</td><td class="n">${banca == null ? '—' : E(banca)}</td><td>${rU}</td></tr>
+        <tr><td>Contanti</td><td class="n">${E(ch.saldi.C)}</td><td class="n">${cont == null ? '—' : E(cont)}</td><td>${rC}</td></tr>
+      </table></div>
+      <div class="tablewrap"><table>
+        <tr><th>Avanzo A (regola 5.4 A)</th><th class="n">Importo</th></tr>
+        <tr><td>Liquidità libera del conto U</td><td class="n">${E(ch.saldi.liqU)}</td></tr>
+        ${ch.stipAnticipato ? `<tr><td>meno lo stipendio di questo mese già arrivato (non è avanzo)</td><td class="n">${E(-ch.stipAnticipato)}</td></tr>` : ''}
+        <tr><td>meno la soglia</td><td class="n">${E(-p.soglia)}</td></tr>
+        ${Object.entries(ch.eccedenze).map(([f, v]) => `<tr><td>più l'eccedenza del fondo ${esc(nomeFondo(f))} oltre il tetto</td><td class="n">${E(v)}</td></tr>`).join('')}
+        <tr class="total"><td>Avanzo A</td><td class="n">${E(ch.avanzo)}</td></tr>
+        ${ch.avanzo ? `<tr><td>→ conto sicurezza (fino a ${E(p.fineco.sicurezzaObiettivo)})</td><td class="n">${E(ch.dest.sic)}</td></tr><tr><td>→ conto vita</td><td class="n">${E(ch.dest.vita)}</td></tr>${ch.dest.fire ? `<tr><td>→ conto FIRE</td><td class="n">${E(ch.dest.fire)}</td></tr>` : ''}` : ''}
+      </table></div>
+      ${ch.diffU != null && !ch.ricOk ? '<div class="alert warn">I saldi non tornano: cerca il movimento mancante (Importa estratto aiuta). Puoi chiudere lo stesso; la differenza resta segnata.</div>' : ''}
+      <div class="row"><button class="btn primary" data-az="confermaChiusura">Conferma la chiusura</button>
+      ${ch.diffU != null && !ch.ricOk ? '<button class="btn" data-az="rettifica">Crea una rettifica per la differenza</button>' : ''}</div>
+      <p class="hint">Confermando, l'avanzo passa nei fondi "in attesa" e parte con il bonifico a Fineco del giorno dello stipendio.</p>`;
+  }
+  // giorno dello stipendio
+  const d27 = S.st.data || M.dataNelMese(mese, p.giornoStipendio);
+  const pac = S.st.pac === undefined || S.st.pac === '' ? null : leggiEuro(S.st.pac);
+  const stip = S.st.stip === undefined || S.st.stip === '' ? null : leggiEuro(S.st.stip);
+  const ps = M.pianoStipendio(D, d27, { pac, stipendio: stip });
+  const pfBase = M.pianoFineco(D, d27);
+  const fatto = D.movimenti.some(m => m.tipo === 'bonifico_fineco' && M.meseDi(m.data) === M.meseDi(d27));
+  const accRighe = [...Object.entries(ps.accU), ...Object.entries(ps.accC)].map(([f, v]) => `<tr><td>Accantonamento ${esc(nomeFondo(f))}${M.contoFondo(p, f) === 'C' ? ' (contanti)' : ''}</td><td class="n">${E(v)}</td></tr>`).join('');
+  const htmlSt = `
+    ${fatto ? `<div class="alert ok">Bonifico a Fineco di ${nomeMese(M.meseDi(d27))} già registrato.</div>` : ''}
+    <div class="form">
+      <label class="f"><span>Data</span><input type="date" data-st="data" value="${d27}"></label>
+      <label class="f"><span>Stipendio ${ps.stipendioGiaRegistrato ? '(già registrato)' : ''}</span><input class="money" type="text" inputmode="decimal" data-st="stip" value="${ps.stipendioGiaRegistrato ? '' : esc(S.st.stip !== undefined ? S.st.stip : eIn(ps.stipendio))}" ${ps.stipendioGiaRegistrato ? 'disabled placeholder="già nel conto"' : ''}></label>
+      <label class="f"><span>PAC del mese</span><input class="money" type="text" inputmode="decimal" data-st="pac" value="${esc(S.st.pac !== undefined ? S.st.pac : eIn(pfBase.pac))}"></label>
+    </div>
+    <p class="hint">${esc(pfBase.regola)}${pac != null && pac !== pfBase.pac ? ' — <b>PAC cambiato: alla registrazione ti chiedo il motivo e lo scrivo nel diario.</b>' : ''}</p>
+    <div class="tablewrap"><table>
+      <tr><th>Movimento</th><th class="n">Importo</th></tr>
+      ${ps.stipendio ? `<tr><td>Stipendio (conto U)</td><td class="n pos">${E(ps.stipendio, true)}</td></tr>` : ''}
+      <tr><td>Bonifico al conto comune</td><td class="n">${E(-ps.contoComune)}</td></tr>
+      <tr><td><b>Bonifico a Fineco</b><br><small>PAC ${E(ps.fineco.pac)}${ps.fineco.sic ? ' · sicurezza ' + E(ps.fineco.sic) : ''}${ps.fineco.vita ? ' · vita ' + E(ps.fineco.vita) : ''}${ps.fineco.fire ? ' · FIRE ' + E(ps.fineco.fire) : ''}</small></td><td class="n"><b>${E(-ps.fineco.totale)}</b></td></tr>
+      ${accRighe}
+      <tr class="total"><td>Liquidità libera conto U: prima → dopo</td><td class="n">${E(ps.liqUPrima)} → <span class="${ps.liqUDopo < 0 ? 'red' : ''}">${E(ps.liqUDopo)}</span></td></tr>
+      <tr><td>Liquidità contanti: prima → dopo</td><td class="n">${E(ps.liqCPrima)} → <span class="${ps.liqCDopo < 0 ? 'red' : ''}">${E(ps.liqCDopo)}</span></td></tr>
+    </table></div>
+    ${alerts(ps.avvisi.map(t => ({ livello: 'warn', testo: t })))}
+    <div class="row"><button class="btn primary" data-az="registraStipendio" ${fatto ? 'data-gia="1"' : ''}>Registra i movimenti del ${itBreve(d27)}</button></div>
+    <div class="alert info"><div><b>Nell'app investimenti</b> registra lo stesso bonifico: data ${it(d27)}, importo <span class="num">${E(ps.fineco.totale)}</span> — al conto FIRE ${E(ps.fineco.pac + ps.fineco.fire)}${ps.fineco.sic ? ', al conto sicurezza ' + E(ps.fineco.sic) : ''}${ps.fineco.vita ? ', al conto vita ' + E(ps.fineco.vita) : ''}.</div></div>`;
+  const lez = p.entrate.find(e => e.id === 'lez') || { importo: 0 };
+  const d7 = S.st.d7 || M.dataNelMese(M.meseDi(oggi), p.contoComune.giornoContanti);
+  const htmlC = `<div class="form"><label class="f"><span>Data</span><input type="date" data-st="d7" value="${d7}"></label>
+      <label class="f"><span>Lezioni incassate</span><input class="money" type="text" data-st="lez" value="${esc(S.st.lez !== undefined ? S.st.lez : eIn(lez.importo))}"></label>
+      <label class="f"><span>Alla cassa del conto comune</span><input class="money" type="text" data-st="cassa" value="${esc(S.st.cassa !== undefined ? S.st.cassa : eIn(p.contoComune.contanti))}"></label></div>
+    <div class="row"><button class="btn" data-az="registraContanti">Registra i contanti del ${itBreve(d7)}</button>
+      <button class="btn" data-az="personal">+ Personal (contanti)</button></div>`;
+  return `
+  <section class="section"><div class="section-head"><div class="secthead">${icona(['calendario', 'green'])}<h2>Chiusura del ${p.giornoChiusura}</h2></div>
+    <select data-az-change="meseCh" style="width:auto">${opzMesi.map(m => `<option value="${m}" ${m === mese ? 'selected' : ''}>${nomeMese(m)}${D.chiusure[m] ? ' ✓' : ''}</option>`).join('')}</select></div>
+    <div class="panel stack">${htmlCh}</div></section>
+  <section class="section"><div class="secthead">${icona(['valigetta', 'green'])}<h2>Giorno dello stipendio</h2></div><div class="panel stack">${htmlSt}</div></section>
+  <section class="section"><div class="secthead">${icona(['contanti', 'amber'])}<h2>Contanti del ${p.contoComune.giornoContanti}</h2></div><div class="panel stack">${htmlC}</div></section>`;
+};
+
+/* ---------- Movimenti ---------- */
+VISTE.movimenti = () => {
+  const p = D.parametri, f = S.f;
+  let movs = M.ordina(D.movimenti).reverse();
+  if (f.mese) movs = movs.filter(m => m.data.startsWith(f.mese));
+  if (f.conto) movs = movs.filter(m => m.conto === f.conto);
+  if (f.tipo) movs = movs.filter(m => m.tipo === f.tipo);
+  if (f.fondo) movs = movs.filter(m => (f.fondo === '_liq' ? !Object.keys(m.alloc || {}).length : (m.alloc || {})[f.fondo]));
+  if (f.verso === 'in') movs = movs.filter(m => m.importo > 0 && !['prelievo', 'partenza', 'rettifica'].includes(m.tipo));
+  if (f.verso === 'out') movs = movs.filter(m => m.importo < 0 && !['prelievo', 'rettifica'].includes(m.tipo));
+  if (f.testo) { const t = f.testo.toLowerCase(); movs = movs.filter(m => ((m.descrizione || '') + ' ' + (m.nota || '') + ' ' + (m.categoria || '')).toLowerCase().includes(t)); }
+  const mesi = [...new Set(D.movimenti.map(m => M.meseDi(m.data)))].sort().reverse();
+  const reali = movs.filter(m => !['prelievo', 'partenza', 'rettifica'].includes(m.tipo));
+  const ent = reali.filter(m => m.importo > 0).reduce((a, m) => a + m.importo, 0), usc = reali.filter(m => m.importo < 0).reduce((a, m) => a + m.importo, 0);
+  const nf = [f.mese, f.conto, f.tipo, f.fondo].filter(Boolean).length;
+  return `<section class="section">
+    <div class="row"><div class="seg">${[['', 'Tutti'], ['in', 'Entrate'], ['out', 'Uscite']].map(([v, n]) => `<button data-az="verso" data-v="${v}" aria-pressed="${(f.verso || '') === v}">${n}</button>`).join('')}</div>
+      <span class="spacer"></span><button class="btn primary" data-az="nuovoMov" aria-label="Nuovo movimento">${ico('piu')}<span class="hide-s">Movimento</span></button></div>
+    <div class="row"><label class="search">${ico('cerca')}<input type="text" data-fl="testo" value="${esc(f.testo)}" placeholder="Cerca descrizione o nota" aria-label="Cerca"></label></div>
+    <details class="panel" ${nf ? 'open' : ''}><summary>Filtri${nf ? ' (' + nf + ')' : ''}</summary><div class="form">
+      <label class="f"><span>Mese</span><select data-fl="mese"><option value="">tutti</option>${mesi.map(m => `<option value="${m}" ${f.mese === m ? 'selected' : ''}>${nomeMese(m)}</option>`).join('')}</select></label>
+      <label class="f"><span>Contenitore</span><select data-fl="conto"><option value="">tutti</option><option value="U" ${f.conto === 'U' ? 'selected' : ''}>conto U</option><option value="C" ${f.conto === 'C' ? 'selected' : ''}>contanti</option></select></label>
+      <label class="f"><span>Tipo</span><select data-fl="tipo"><option value="">tutti</option>${Object.entries(M.TIPI).map(([k, n]) => `<option value="${k}" ${f.tipo === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="f"><span>Fondo</span><select data-fl="fondo"><option value="">tutti</option><option value="_liq" ${f.fondo === '_liq' ? 'selected' : ''}>solo liquidità</option>${M.tuttiFondi(p).map(x => `<option value="${x.id}" ${f.fondo === x.id ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select></label>
+    </div></details>
+    <p class="hint">${movs.length} movimenti · entrate <b class="pos">${E(ent, true)}</b> · uscite <b>${E(usc)}</b></p>
+    ${movs.length ? listaMov(movs.slice(0, S.mostra)) : '<div class="panel hint">Nessun movimento con questi filtri.</div>'}
+    ${movs.length > S.mostra ? `<button class="btn ghost" data-az="altri">Mostra altri</button>` : ''}</section>`;
+};
+
+/* ---------- Dialogo movimento ---------- */
+const POS = ['stipendio', 'coaching', 'entrata', 'tredicesima', 'straordinaria'], NEG = ['spesa', 'conto_comune', 'bonifico_fineco'], ZERO = M.INTERNI, SEGNO = ['rettifica', 'partenza'];
+let BOZZA = null;
+function apriMovimento(m) {
+  BOZZA = m ? clone(m) : { id: null, data: M.oggi(), conto: 'U', tipo: 'spesa', descrizione: '', importo: 0, alloc: {}, categoria: '', nota: '' };
+  BOZZA._multi = Object.keys(BOZZA.alloc || {}).length > 1 || ZERO.includes(BOZZA.tipo) || SEGNO.includes(BOZZA.tipo) || ['tredicesima', 'straordinaria'].includes(BOZZA.tipo);
+  if (BOZZA.tipo === 'prelievo') BOZZA._dir = (BOZZA.conto === 'U') === (BOZZA.importo < 0) ? 'UC' : 'CU';
+  disegnaDialogo(); const d = $('#dlg'); if (!d.open) d.showModal();
+}
+function disegnaDialogo() {
+  const p = D.parametri, m = BOZZA, t = m.tipo;
+  const fondiConto = M.tuttiFondi(p).filter(f => f.conto === (t === 'prelievo' ? 'U' : m.conto));
+  const abs = Math.abs(m.importo || 0);
+  const destUnica = Object.keys(m.alloc || {})[0] || '';
+  let campi = '';
+  if (t === 'prelievo') {
+    campi = `<label class="f"><span>Direzione</span><select data-b="_dir"><option value="UC" ${m._dir !== 'CU' ? 'selected' : ''}>Prelievo: dal conto U ai contanti</option><option value="CU" ${m._dir === 'CU' ? 'selected' : ''}>Versamento: dai contanti al conto U</option></select></label>
+      <label class="f"><span>Importo</span><input class="money" type="text" inputmode="decimal" data-b="_imp" value="${eIn(abs)}"></label>`;
+  } else if (!ZERO.includes(t)) {
+    campi = `${SEGNO.includes(t) ? `<label class="f"><span>Segno</span><select data-b="_segno"><option value="+" ${m.importo >= 0 ? 'selected' : ''}>+ entra</option><option value="-" ${m.importo < 0 ? 'selected' : ''}>− esce</option></select></label>` : ''}
+      <label class="f"><span>Importo ${POS.includes(t) ? '(entra)' : NEG.includes(t) ? '(esce)' : ''}</span><input class="money" type="text" inputmode="decimal" data-b="_imp" value="${eIn(abs)}"></label>`;
+  }
+  let dest = '';
+  if (t === 'bonifico_fineco') {
+    const b = m.fineco || { pac: abs, sic: 0, vita: 0, fire: 0 };
+    dest = `<div class="wide"><b>Voci del bonifico</b> <small>(la somma deve dare l'importo; sicurezza, vita e FIRE escono prima dai soldi "in attesa")</small></div>
+      ${[['pac', 'PAC (conto FIRE)'], ['sic', 'Conto sicurezza'], ['vita', 'Conto vita'], ['fire', 'FIRE extra (somme 5.4)']].map(([k, n]) => `<label class="f"><span>${n}</span><input class="money" type="text" data-fin="${k}" value="${eIn(b[k] || 0)}"></label>`).join('')}`;
+  } else if (t !== 'prelievo' && t !== 'conto_comune') {
+    if (!m._multi) {
+      dest = `<label class="f"><span>${POS.includes(t) ? 'Va in' : 'Esce da'}</span><select data-b="_dest"><option value="">Liquidità libera</option>${fondiConto.filter(f => !f.tecnico).map(f => `<option value="${f.id}" ${destUnica === f.id ? 'selected' : ''}>${esc(f.nome)}</option>`).join('')}</select></label>
+        ${!destUnica && NEG.includes(t) ? `<label class="f"><span>Categoria</span><select data-b="categoria"><option value=""></option>${p.categorie.map(c => `<option ${m.categoria === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : ''}`;
+    } else {
+      const spieg = ZERO.includes(t) ? 'Importo con segno: + entra nel fondo (dalla liquidità), − esce dal fondo (torna liquidità).' : POS.includes(t) || (SEGNO.includes(t) && m.importo >= 0) ? 'Quanto va in ciascun fondo; il resto resta liquidità.' : 'Quanto esce da ciascun fondo (scrivilo con il segno −); il resto esce dalla liquidità.';
+      dest = `<div class="wide"><b>Ripartizione sui fondi</b> <small>${spieg}</small></div>
+        ${fondiConto.map(f => `<label class="f"><span>${esc(f.nome)}</span><input class="money" type="text" data-al="${f.id}" value="${(m.alloc || {})[f.id] ? eIn(m.alloc[f.id]) : ''}"></label>`).join('')}
+        ${NEG.includes(t) || t === 'rettifica' ? `<label class="f"><span>Categoria (parte dalla liquidità)</span><select data-b="categoria"><option value=""></option>${p.categorie.map(c => `<option ${m.categoria === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>` : ''}`;
+    }
+  }
+  const err = S.errMov ? `<div class="alert bad">${esc(S.errMov)}</div>` : '';
+  $('#dlg').innerHTML = `<div class="dlg-h"><h3>${m.id ? 'Modifica movimento' : 'Nuovo movimento'}</h3><button class="btn small" data-az="chiudiDlg">✕</button></div>
+  <div class="dlg-b">${err}<div class="form">
+    <label class="f"><span>Data</span><input type="date" data-b="data" value="${m.data}"></label>
+    <label class="f"><span>Tipo</span><select data-b="tipo" data-ridisegna="1">${Object.entries(M.TIPI).map(([k, n]) => `<option value="${k}" ${t === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    ${t !== 'prelievo' ? `<label class="f"><span>Contenitore</span><select data-b="conto" data-ridisegna="1"><option value="U" ${m.conto === 'U' ? 'selected' : ''}>Conto U</option><option value="C" ${m.conto === 'C' ? 'selected' : ''}>Contanti</option></select></label>` : ''}
+    <label class="f wide"><span>Descrizione</span><input type="text" data-b="descrizione" value="${esc(m.descrizione)}"></label>
+    ${campi}${dest}
+    ${t !== 'prelievo' && t !== 'bonifico_fineco' && t !== 'conto_comune' && !ZERO.includes(t) && !SEGNO.includes(t) ? `<label class="f wide" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-b="_multi" data-ridisegna="1" ${m._multi ? 'checked' : ''}> <span>Ripartisci su più fondi</span></label>` : ''}
+    <label class="f wide"><span>Nota</span><input type="text" data-b="nota" value="${esc(m.nota)}"></label>
+  </div>${m.tipo === 'tredicesima' || m.tipo === 'straordinaria' ? '<p class="hint">Per una nuova tredicesima o somma straordinaria usa la scheda Somme extra: calcola la regola 5.4.</p>' : ''}
+  ${m.gruppo ? '<p class="hint">Prelievo in due metà (conto U e contanti): modifiche ed eliminazione valgono per entrambe.</p>' : ''}</div>
+  <div class="dlg-f">${m.id ? '<button class="btn danger" data-az="eliminaMov">Elimina</button><span class="spacer"></span>' : ''}<button class="btn" data-az="chiudiDlg">Annulla</button><button class="btn primary" data-az="salvaMov">Salva</button></div>`;
+}
+function leggiDialogo() {
+  const m = BOZZA;
+  $$('#dlg [data-b]').forEach(el => { const k = el.dataset.b; m[k] = el.type === 'checkbox' ? el.checked : el.value; });
+  const abs = Math.abs(leggiEuro(m._imp != null ? m._imp : eIn(Math.abs(m.importo || 0))));
+  const t = m.tipo;
+  if (t === 'prelievo') { m.conto = 'U'; m.importo = m._dir === 'CU' ? abs : -abs; }
+  else if (ZERO.includes(t)) m.importo = 0;
+  else if (POS.includes(t)) m.importo = abs;
+  else if (NEG.includes(t)) m.importo = -abs;
+  else m.importo = m._segno === '-' ? -abs : abs;
+  if (t === 'bonifico_fineco') {
+    m.fineco = {}; $$('#dlg [data-fin]').forEach(el => m.fineco[el.dataset.fin] = leggiEuro(el.value));
+  } else delete m.fineco;
+  if ($$('#dlg [data-al]').length) { m.alloc = {}; $$('#dlg [data-al]').forEach(el => { const v = leggiEuro(el.value); if (v) m.alloc[el.dataset.al] = v; }); }
+  else if (m._dest !== undefined) { m.alloc = m._dest ? { [m._dest]: m.importo } : {}; }
+  const va = Object.values(m.alloc || {});
+  if (NEG.includes(t) && va.length && va.every(v => v > 0)) Object.keys(m.alloc).forEach(k => m.alloc[k] = -m.alloc[k]); // spesa: le quote escono dai fondi
+  if (t === 'conto_comune' || t === 'prelievo') m.alloc = {};
+  return m;
+}
+function ripulisci(m) { const o = clone(m); Object.keys(o).filter(k => k.startsWith('_')).forEach(k => delete o[k]); if (o.categoria === '') delete o.categoria; return o; }
+async function salvaMovimento() {
+  const m = leggiDialogo(); S.errMov = null;
+  const out = ripulisci(m); out.id = out.id || M.nuovoId();
+  if (out.tipo === 'bonifico_fineco') { // sicurezza/vita/FIRE prima dai fondi in attesa
+    const altri = Object.assign({}, D, { movimenti: D.movimenti.filter(x => x.id !== out.id) });
+    const s = M.saldi(altri, out.data).fondi, b = out.fineco; out.alloc = {};
+    [['sic', 'fin_sic'], ['vita', 'fin_vita'], ['fire', 'fin_fire']].forEach(([k, f]) => { const v = Math.min(b[k] || 0, Math.max(0, s[f] || 0)); if (v) out.alloc[f] = -v; });
+  }
+  if (NEG.includes(out.tipo) && !m._multi && out.tipo !== 'bonifico_fineco') {/* alloc già coerente */ }
+  const e = M.controllaMovimento(D.parametri, out);
+  if (!out.importo && !ZERO.includes(out.tipo)) e.push('importo a zero');
+  if (e.length) { S.errMov = e.join('; '); disegnaDialogo(); return; }
+  const lista = [out];
+  if (out.tipo === 'prelievo') {
+    out.gruppo = out.gruppo || M.nuovoId();
+    const altra = D.movimenti.find(x => x.gruppo === out.gruppo && x.id !== out.id);
+    lista.push(Object.assign(altra ? clone(altra) : { id: M.nuovoId(), alloc: {}, nota: '', tipo: 'prelievo', gruppo: out.gruppo }, { conto: 'C', data: out.data, importo: -out.importo, descrizione: out.importo < 0 ? 'Contanti dal prelievo' : 'Contanti versati sul conto U' }));
+  }
+  $('#dlg').close(); rimani();
+  await salva(() => Archivio.movimenti(lista), 'Movimento salvato');
+}
+async function eliminaMovimento() {
+  const m = BOZZA; if (!confirm('Eliminare questo movimento?')) return;
+  const ids = m.gruppo ? D.movimenti.filter(x => x.gruppo === m.gruppo).map(x => x.id) : [m.id];
+  $('#dlg').close(); rimani();
+  await salva(() => Archivio.elimina(ids), 'Movimento eliminato');
+}
+
+/* ---------- Importa estratto ---------- */
+VISTE.importa = () => {
+  const I = S.imp;
+  let corpo = '';
+  if (I && I.righe) {
+    const mp = I.mappa || {}, intest = I.righe[mp.riga] || [], nc = Math.max(...I.righe.slice(0, 50).map(r => (r || []).length));
+    const colSel = (k, lab, facolt) => `<label class="f"><span>${lab}</span><select data-mp="${k}"><option value="-1">${facolt ? '—' : 'scegli'}</option>${Array.from({ length: nc }, (_, i) => `<option value="${i}" ${mp[k] === i ? 'selected' : ''}>${i + 1}. ${esc(intest[i] || '')}</option>`).join('')}</select></label>`;
+    corpo += `<div class="panel stack"><div class="row"><b>${esc(I.nome)}</b><span class="mut">${I.righe.length} righe nel file</span></div>
+      <div class="form"><label class="f"><span>Riga delle intestazioni</span><input type="number" min="1" data-mp="riga" value="${(mp.riga || 0) + 1}"></label>
+        ${colSel('data', 'Colonna data')}${colSel('descrizione', 'Colonna descrizione')}${colSel('importo', 'Colonna importo (con segno)', true)}${colSel('dare', 'oppure: Dare / uscite', true)}${colSel('avere', 'e Avere / entrate', true)}</div>
+      <p class="hint">Riconosciute ${I.analisi ? I.analisi.length : 0} righe con data e importo. La scelta delle colonne si ricorda per i prossimi file.</p></div>`;
+    if (I.analisi) {
+      const n = { importato: 0, registrato: 0, nuovo: 0 }; I.analisi.forEach(a => n[a.stato]++);
+      const fondiU = M.tuttiFondi(D.parametri).filter(f => f.conto === 'U' && !f.tecnico);
+      corpo += `<div class="alert info">${n.nuovo} nuove · ${n.registrato} già registrate nell'app (verranno collegate all'estratto) · ${n.importato} già importate prima.</div>
+      <div class="tablewrap"><table><tr><th></th><th>Data</th><th>Descrizione</th><th class="n">Importo</th><th>Cosa diventa</th></tr>
+      ${I.analisi.map((a, i) => {
+        const r = a.riga;
+        if (a.stato !== 'nuovo') return `<tr class="muted-row"><td><input type="checkbox" data-imp-ok="${i}" ${a.ok !== false && a.stato === 'registrato' ? 'checked' : ''} ${a.stato === 'importato' ? 'disabled' : ''}></td><td>${itBreve(r.data)}</td><td>${esc(r.descrizione)}</td><td class="n">${E(r.importo, true)}</td><td>${a.stato === 'importato' ? '<span class="chip">già importata</span>' : `<span class="chip ok">già registrata</span> <small>${esc(a.movimento.descrizione || '')} del ${itBreve(a.movimento.data)}</small>`}</td></tr>`;
+        const pr = a.proposta;
+        const tipi = r.importo > 0 ? ['stipendio', 'coaching', 'entrata', 'tredicesima', 'straordinaria', 'prelievo', 'rettifica'] : ['spesa', 'conto_comune', 'bonifico_fineco', 'prelievo', 'rettifica'];
+        let extra = '';
+        if (pr.tipo === 'spesa' || POS.includes(pr.tipo)) extra = `<select data-imp-fondo="${i}"><option value="">Liquidità</option>${fondiU.map(f => `<option value="${f.id}" ${pr.fondo === f.id ? 'selected' : ''}>${esc(f.nome)}</option>`).join('')}</select>` + (pr.tipo === 'spesa' && !pr.fondo ? `<select data-imp-cat="${i}"><option value="">categoria…</option>${D.parametri.categorie.map(c => `<option ${pr.categoria === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>` : '');
+        if (pr.tipo === 'bonifico_fineco') extra = ['pac', 'sic', 'vita', 'fire'].map(k => `<label class="f" style="display:inline-grid;width:88px"><span>${{ pac: 'PAC', sic: 'sicurezza', vita: 'vita', fire: 'FIRE' }[k]}</span><input class="money" type="text" data-imp-fin="${i}:${k}" value="${eIn(pr.fineco[k])}"></label>`).join(' ');
+        return `<tr class="imp-row"><td><input type="checkbox" data-imp-ok="${i}" ${a.ok !== false ? 'checked' : ''}></td><td>${itBreve(r.data)}</td><td>${esc(r.descrizione)}${a.regola ? '<br><small>regola: ' + esc(a.regola.cerca) + '</small>' : ''}</td><td class="n ${r.importo > 0 ? 'pos' : ''}">${E(r.importo, true)}</td>
+          <td><div class="row" style="gap:6px"><select data-imp-tipo="${i}">${tipi.map(k => `<option value="${k}" ${pr.tipo === k ? 'selected' : ''}>${M.TIPI[k]}</option>`).join('')}</select>${extra}
+          <button class="btn small" data-az="regolaDaRiga" data-i="${i}" title="Crea una regola da questa riga">+ regola</button></div></td></tr>`;
+      }).join('')}</table></div>
+      <div class="row"><button class="btn primary" data-az="eseguiImport">Importa le righe selezionate</button><button class="btn" data-az="annullaImport">Annulla</button></div>
+      <p class="hint">Le tredicesime e le somme straordinarie importate qui vanno in liquidità: poi ripartiscile con la scheda Somme extra, o modifica il movimento.</p>`;
+    }
+  } else {
+    corpo = `<div class="panel stack"><p class="hint">Scarica l'elenco movimenti dall'app o dal sito UniCredit (CSV o Excel) e caricalo qui. L'app riconosce i movimenti già registrati (stessa cifra, data entro 3 giorni) e propone le altre righe con le regole sotto.</p>
+      <label class="btn primary" style="width:max-content">Scegli il file<input type="file" accept=".csv,.txt,.xlsx,.xls" data-az-change="fileImport" hidden></label></div>`;
+  }
+  const reg = D.regole;
+  const fondiU = M.tuttiFondi(D.parametri).filter(f => f.conto === 'U' && !f.tecnico);
+  const tabRegole = `<details class="panel"><summary>Regole automatiche (${reg.length})</summary>
+    <p class="hint">Si applicano dall'alto in basso; vale la prima che corrisponde. "Testo da cercare": parole separate da | (basta una). "Importo esatto" serve a distinguere i due bonifici a Fineco (conto comune e investimenti).</p>
+    <div class="tablewrap"><table><tr><th>Testo da cercare</th><th>Segno</th><th class="n">Importo esatto</th><th>Tipo</th><th>Fondo / categoria</th><th></th></tr>
+    ${reg.map((g, i) => `<tr class="imp-row"><td><input type="text" data-rg="${i}:cerca" value="${esc(g.cerca)}"></td>
+      <td><select data-rg="${i}:segno"><option value="">tutti</option><option value="entrata" ${g.segno === 'entrata' ? 'selected' : ''}>entrata</option><option value="uscita" ${g.segno === 'uscita' ? 'selected' : ''}>uscita</option></select></td>
+      <td><input class="money" type="text" data-rg="${i}:importo" value="${g.importo != null ? eIn(g.importo) : ''}" style="width:100px"></td>
+      <td><select data-rg="${i}:tipo">${Object.entries(M.TIPI).filter(([k]) => !ZERO.includes(k) && k !== 'partenza').map(([k, n]) => `<option value="${k}" ${g.tipo === k ? 'selected' : ''}>${n}</option>`).join('')}</select></td>
+      <td><select data-rg="${i}:dest"><option value="">—</option><optgroup label="Fondi">${fondiU.map(f => `<option value="f:${f.id}" ${g.fondo === f.id ? 'selected' : ''}>${esc(f.nome)}</option>`).join('')}</optgroup><optgroup label="Categorie">${D.parametri.categorie.map(c => `<option value="c:${esc(c)}" ${g.categoria === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</optgroup></select></td>
+      <td style="white-space:nowrap"><button class="btn small" data-az="rgSu" data-i="${i}">↑</button> <button class="btn small danger" data-az="rgVia" data-i="${i}">✕</button></td></tr>`).join('')}
+    </table></div><div class="row"><button class="btn small" data-az="rgNuova">+ Regola</button><button class="btn small primary" data-az="rgSalva">Salva le regole</button></div></details>`;
+  return `<section class="section"><h2>Importa estratto UniCredit</h2>${corpo}</section><section class="section">${tabRegole}</section>`;
+};
+function parseCSV(testo) {
+  const linee = testo.split(/\r?\n/).slice(0, 15);
+  const sep = [';', ',', '\t'].map(s => [s, linee.reduce((a, l) => a + (l.split(s).length - 1), 0)]).sort((a, b) => b[1] - a[1])[0][0];
+  const righe = []; let riga = [], campo = '', q = false;
+  for (let i = 0; i < testo.length; i++) {
+    const c = testo[i];
+    if (q) { if (c === '"') { if (testo[i + 1] === '"') { campo += '"'; i++; } else q = false; } else campo += c; continue; }
+    if (c === '"') q = true; else if (c === sep) { riga.push(campo); campo = ''; } else if (c === '\n' || c === '\r') { if (c === '\r' && testo[i + 1] === '\n') i++; riga.push(campo); righe.push(riga); riga = []; campo = ''; } else campo += c;
+  }
+  if (campo || riga.length) { riga.push(campo); righe.push(riga); }
+  return righe.map(r => r.map(x => x.trim()));
+}
+async function caricaSheetJS() { if (!window.XLSX) await caricaScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'); }
+async function leggiFileImport(file) {
+  const buf = await file.arrayBuffer(); let righe;
+  if (/\.(xlsx|xls)$/i.test(file.name)) {
+    try { await caricaSheetJS(); } catch (e) { alert('Per leggere i file Excel serve la connessione (libreria SheetJS).'); return; }
+    const wb = XLSX.read(buf, { type: 'array', cellDates: true }); const ws = wb.Sheets[wb.SheetNames[0]];
+    righe = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' });
+  } else {
+    let t = new TextDecoder('utf-8').decode(buf); if (t.includes('�')) t = new TextDecoder('windows-1252').decode(buf);
+    righe = parseCSV(t);
+  }
+  const firma = r => JSON.stringify((r || []).map(x => String(x).toLowerCase().trim()));
+  const salvata = D.mappa && D.mappa.intest && righe[D.mappa.riga] && firma(righe[D.mappa.riga]) === D.mappa.intest ? clone(D.mappa) : null;
+  S.imp = { nome: file.name, righe, mappa: salvata || M.mappaAutomatica(righe) || { riga: 0, data: -1, descrizione: -1, importo: -1, dare: -1, avere: -1 } };
+  analizza();
+}
+function analizza() {
+  const I = S.imp; if (!I.mappa || I.mappa.data < 0) { I.analisi = null; return; }
+  I.analisi = M.analizzaImport(D, M.leggiRighe(I.righe, I.mappa));
+}
+function leggiTabellaImport() {
+  const I = S.imp; if (!I || !I.analisi) return;
+  $$('[data-imp-ok]').forEach(el => I.analisi[+el.dataset.impOk].ok = el.checked);
+  $$('[data-imp-tipo]').forEach(el => { const a = I.analisi[+el.dataset.impTipo]; if (a.proposta.tipo !== el.value) { a.proposta = { tipo: el.value, fondo: '', categoria: '' }; if (el.value === 'bonifico_fineco') a.proposta.fineco = { pac: -a.riga.importo, sic: 0, vita: 0, fire: 0 }; } });
+  $$('[data-imp-fondo]').forEach(el => I.analisi[+el.dataset.impFondo].proposta.fondo = el.value);
+  $$('[data-imp-cat]').forEach(el => I.analisi[+el.dataset.impCat].proposta.categoria = el.value);
+  $$('[data-imp-fin]').forEach(el => { const [i, k] = el.dataset.impFin.split(':'); I.analisi[+i].proposta.fineco[k] = leggiEuro(el.value); });
+}
+async function eseguiImport() {
+  leggiTabellaImport(); const I = S.imp, nuovi = [], err = [];
+  for (const a of I.analisi) {
+    if (a.ok === false || a.stato === 'importato') continue;
+    if (a.stato === 'registrato') { const m = clone(a.movimento); m.chiave = a.chiave; nuovi.push(m); continue; }
+    if (a.proposta.tipo === 'bonifico_fineco') { const f = a.proposta.fineco, t = f.pac + f.sic + f.vita + f.fire; if (t !== -a.riga.importo) { err.push(it(a.riga.data) + ' ' + a.riga.descrizione + ': le voci del bonifico non danno l\'importo'); continue; } }
+    const tmp = Object.assign({}, D, { movimenti: D.movimenti.concat(nuovi) });
+    nuovi.push(...M.movimentiDaImport(tmp, a));
+  }
+  if (err.length) { alert('Da correggere prima di importare:\n' + err.join('\n')); return; }
+  D.mappa = Object.assign({}, I.mappa, { intest: JSON.stringify((I.righe[I.mappa.riga] || []).map(x => String(x).toLowerCase().trim())) });
+  S.imp = null;
+  await salva(async () => { await Archivio.movimenti(nuovi); await Archivio.importazione(); }, nuovi.length + ' righe importate o collegate');
+}
+function leggiRegole() {
+  $$('[data-rg]').forEach(el => {
+    const [i, k] = el.dataset.rg.split(':'), g = D.regole[+i];
+    if (k === 'importo') { const c = M.centesimi(el.value); if (c == null) delete g.importo; else g.importo = Math.abs(c); }
+    else if (k === 'dest') { delete g.fondo; delete g.categoria; if (el.value.startsWith('f:')) g.fondo = el.value.slice(2); if (el.value.startsWith('c:')) g.categoria = el.value.slice(2); }
+    else g[k] = el.value;
+  });
+}
+
+/* ---------- Fondi ---------- */
+VISTE.fondi = () => {
+  const p = D.parametri, s = M.saldi(D), oggi = M.oggi(), pr = M.proiezione(D, oggi, 12);
+  const tec = M.TECNICI.filter(f => s.fondi[f.id]);
+  const opzDa = c => `<option value="">Liquidità libera</option>` + M.tuttiFondi(p).filter(f => f.conto === c).map(f => `<option value="${f.id}">${esc(f.nome)}</option>`).join('');
+  const sc = S.sp || { conto: 'U' };
+  const box = (n, ic, tot, fondi, liq) => `<div class="panel"><div class="secthead">${icona(ic)}<div><span class="hint">${n}</span><div class="big">${N(tot)}</div></div></div>
+    <div class="row" style="margin-top:12px;justify-content:space-between"><span class="hint">nei fondi <b style="color:var(--ink)">${N(fondi)}</b></span><span class="hint">liberi <b style="color:var(--ink)">${N(liq)}</b></span></div>
+    <div class="bar" style="margin-top:8px"><i style="width:${tot > 0 ? Math.max(0, Math.min(100, fondi / tot * 100)) : 0}%"></i></div></div>`;
+  return `<section class="section"><div class="grid2">${box('Conto U', ['banca', 'green'], s.U, s.fondiU, s.liqU)}${box('Contanti', ['contanti', 'amber'], s.C, s.fondiC, s.liqC)}</div></section>
+  <section class="section"><h2>Fondi</h2><div class="funds">${p.fondi.map(f => cardFondo(f, s, pr.scadenze.find(x => x.fondo === f.id))).join('')}</div>
+    ${tec.length ? `<div class="panel stack"><b>In attesa del bonifico a Fineco</b>${tec.map(f => `<div class="goal">${icona(stileFondo(f.id), true)}<div class="body"><div class="row"><span>${esc(f.nome.replace('In attesa → ', ''))}</span><b>${E(s.fondi[f.id])}</b></div></div></div>`).join('')}</div>` : ''}</section>
+  <section class="section"><h2>Scadenze dei prossimi 12 mesi</h2>
+    ${pr.scadenze.length ? `<div class="mlist">${pr.scadenze.map(x => `<div class="mrow" style="cursor:default">${icona(stileFondo(x.fondo))}<span class="t"><b>${esc(x.nome)}</b><small>${etichettaGiorno(x.data)} · fondo ${esc(x.fondoNome)}: ${E(x.prima)} → ${E(x.dopo)}</small></span><span class="a">${E(-x.importo)}<small>${x.ok ? '<span class="chip ok">coperta</span>' : '<span class="chip bad">non basta</span>'}</small></span></div>`).join('')}</div>` : '<div class="panel hint">Nessuna scadenza: aggiungile in Impostazioni.</div>'}
+    <p class="hint">Proiezione con gli accantonamenti mensili del ${p.giornoStipendio}, senza altre spese.</p></section>
+  <section class="section"><h2>Sposta soldi</h2><div class="panel form">
+    <label class="f"><span>Contenitore</span><select data-sp="conto" data-az-change="spConto"><option value="U" ${sc.conto === 'U' ? 'selected' : ''}>Conto U</option><option value="C" ${sc.conto === 'C' ? 'selected' : ''}>Contanti</option></select></label>
+    <label class="f"><span>Da</span><select data-sp="da">${opzDa(sc.conto)}</select></label>
+    <label class="f"><span>A</span><select data-sp="a">${opzDa(sc.conto)}</select></label>
+    <label class="f"><span>Importo</span><input class="money" type="text" data-sp="imp" inputmode="decimal"></label>
+    <label class="f"><span>Data</span><input type="date" data-sp="data" value="${oggi}"></label>
+    <label class="f wide"><span>Motivo</span><input type="text" data-sp="nota" placeholder="es. riparazione scooter oltre il fondo"></label>
+    <div class="wide"><button class="btn primary" data-az="sposta">${ico('scambio')} Sposta</button></div></div>
+    <p class="hint">Regola 1 dei fondi: ogni fondo solo per il suo scopo; se non basta si attinge alla liquidità.</p></section>`;
+};
+
+/* ---------- Somme extra ---------- */
+VISTE.extra = () => {
+  const X = S.extra || (S.extra = { tipo: 'straordinaria', importo: '', data: M.oggi(), libera: 'viaggi', descrizione: '', scelta: null });
+  const imp = leggiEuro(X.importo);
+  let prop = null, html = '';
+  if (imp > 0) {
+    prop = X.tipo === 'tredicesima' ? M.calcolaB(D, imp, X.data) : M.calcolaC(D, imp, X.data, X.libera);
+    const sc = X.scelta || prop;
+    const voci = [['contoComune', 'Al conto comune (bonifico)'], ['viaggi', 'Fondo viaggi personali'], ['liquidita', 'Liquidità (da spendere)'], ['sic', 'Fineco → conto sicurezza'], ['vita', 'Fineco → conto vita'], ['fire', 'Fineco → conto FIRE']];
+    const somma = voci.reduce((a, [k]) => a + (sc[k] || 0), 0);
+    html = `<div class="tablewrap"><table><tr><th>Destinazione</th><th class="n">Regola</th><th class="n">Scelta</th></tr>
+      ${voci.map(([k, n]) => `<tr class="imp-row"><td>${n}</td><td class="n">${E(prop[k] || 0)}</td><td class="n"><input class="money" type="text" data-ex-v="${k}" value="${eIn(sc[k] || 0)}" style="width:120px"></td></tr>`).join('')}
+      <tr class="total"><td>Totale</td><td class="n">${E(imp)}</td><td class="n ${somma !== imp ? 'red' : ''}">${E(somma)}</td></tr></table></div>
+      <p class="hint">${esc(prop.spiegazione)} Le parti per Fineco restano "in attesa" e partono con il bonifico del giorno dello stipendio.</p>
+      ${M.differenzeExtra(prop, sc).length ? `<label class="f"><span>Motivo della deviazione (va nel diario)</span><input type="text" data-ex="motivo" value="${esc(X.motivo || '')}"></label>` : ''}
+      <div class="row"><button class="btn" data-az="exRicalcola">Ricalcola la scelta</button><button class="btn" data-az="exRegola">Torna alla regola</button><button class="btn primary" data-az="exRegistra">Registra</button></div>`;
+  }
+  const dia = [...D.diario].sort((a, b) => a.data < b.data ? 1 : -1);
+  return `<section class="section"><h2>Somme extra (regola 5.4)</h2>
+    <div class="panel stack"><div class="form">
+      <label class="f"><span>Tipo</span><select data-ex="tipo" data-ex-ridisegna="1"><option value="straordinaria" ${X.tipo === 'straordinaria' ? 'selected' : ''}>C — somma straordinaria (arretrati, premio, 730, regali)</option><option value="tredicesima" ${X.tipo === 'tredicesima' ? 'selected' : ''}>B — tredicesima</option></select></label>
+      <label class="f"><span>Importo netto</span><input class="money" type="text" inputmode="decimal" data-ex="importo" value="${esc(X.importo)}"></label>
+      <label class="f"><span>Data di arrivo</span><input type="date" data-ex="data" value="${X.data}"></label>
+      ${X.tipo === 'straordinaria' ? `<label class="f"><span>Il 20% libero va</span><select data-ex="libera"><option value="viaggi" ${X.libera === 'viaggi' ? 'selected' : ''}>al fondo viaggi personali</option><option value="liquidita" ${X.libera === 'liquidita' ? 'selected' : ''}>in liquidità, da spendere</option></select></label>` : ''}
+      <label class="f wide"><span>Descrizione</span><input type="text" data-ex="descrizione" value="${esc(X.descrizione)}" placeholder="es. arretrati rinnovo 2022–24"></label>
+      <div class="wide"><button class="btn" data-az="exCalcola">Calcola</button></div></div>
+      ${html}
+      <p class="hint">L'avanzo mensile (tipo A) si calcola nella chiusura del 26, scheda Il mese.</p></div></section>
+  <section class="section"><div class="section-head"><h2>Diario</h2><button class="btn small" data-az="nuovaNota">+ Nota</button></div>
+    <p class="hint">Deviazioni dalle regole (5.4) e idee annotate con data e motivo.</p>
+    ${dia.length ? `<div class="tablewrap"><table><tr><th>Data</th><th>Nota</th><th></th></tr>${dia.map(v => `<tr><td>${it(v.data)}</td><td>${esc(v.testo)}</td><td><button class="btn small danger" data-az="eliminaNota" data-id="${v.id}">✕</button></td></tr>`).join('')}</table></div>` : '<p class="hint">Vuoto.</p>'}</section>`;
+};
+function leggiExtra() {
+  const X = S.extra;
+  $$('[data-ex]').forEach(el => X[el.dataset.ex] = el.value);
+  if ($$('[data-ex-v]').length) { X.scelta = {}; $$('[data-ex-v]').forEach(el => X.scelta[el.dataset.exV] = leggiEuro(el.value)); }
+}
+
+/* ---------- Storico ---------- */
+function graficoBarre(mesi, serie) {
+  const W = 720, H = 230, pl = 46, pb = 26, pt = 12, n = mesi.length; if (!n) return '';
+  const max = Math.max(1, ...mesi.flatMap(m => serie.map(s => s.v(m)))) * 1.08;
+  const gw = (W - pl - 10) / n, bw = Math.max(4, Math.min(16, (gw - 10) / serie.length));
+  const y = v => pt + (H - pt - pb) * (1 - v / max);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="entrate e uscite per mese">`;
+  [0, .5, 1].map(t => max * t).forEach(t => svg += `<line x1="${pl}" x2="${W - 10}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${pl - 8}" y="${y(t) + 4}" text-anchor="end">${Math.round(t / 100).toLocaleString('it-IT')}</text>`);
+  mesi.forEach((m, i) => {
+    const x0 = pl + i * gw + (gw - bw * serie.length - 3 * (serie.length - 1)) / 2;
+    serie.forEach((s, j) => { const v = Math.max(0, s.v(m)), h = Math.max(2, H - pb - y(v)); svg += `<rect x="${x0 + j * (bw + 3)}" y="${H - pb - h}" width="${bw}" height="${h}" fill="${s.c}" rx="${Math.min(5, bw / 2)}"><title>${nomeMese(m.mese)} — ${s.n}: ${E(v)}</title></rect>`; });
+    if (n <= 14 || i % Math.ceil(n / 12) === 0) svg += `<text x="${pl + i * gw + gw / 2}" y="${H - 7}" text-anchor="middle">${MESI[+m.mese.slice(5) - 1].slice(0, 3)} ${m.mese.slice(2, 4)}</text>`;
+  });
+  return svg + '</svg>';
+}
+VISTE.storico = () => {
+  const tutto = M.storico(D), st = tutto.slice(-12), p = D.parametri;
+  const per = S.periodo || 'mese', sel = per === 'mese' ? st.slice(-1) : st;
+  const agg = {}; let cc = 0, fin = 0;
+  sel.forEach(m => {
+    Object.entries(m.spesePerCategoria).forEach(([c, v]) => { const k = 'c:' + c; agg[k] = (agg[k] || 0) + v; });
+    Object.entries(m.spesePerFondo).forEach(([f, v]) => { const k = 'f:' + f; agg[k] = (agg[k] || 0) + v; });
+    cc += m.contoComune; fin += m.fineco;
+  });
+  let voci = Object.entries(agg).filter(([, v]) => v > 0).map(([k, v]) => k.startsWith('f:') ? { n: nomeFondo(k.slice(2)), v, c: stileFondo(k.slice(2))[1] } : { n: k.slice(2), v, c: stileCategoria(k.slice(2))[1] });
+  voci.sort((a, b) => b.v - a.v);
+  if (voci.length > 6) { const resto = voci.slice(6).reduce((a, b) => a + b.v, 0); voci = voci.slice(0, 6).concat([{ n: 'Altro', v: resto, c: 'slate' }]); }
+  voci = [{ n: 'Conto comune', v: cc, c: 'pink' }, { n: 'Fineco (risparmio)', v: fin, c: 'green' }].filter(x => x.v > 0).concat(voci);
+  const serie = [{ n: 'Entrate', c: 'var(--t-green)', v: m => m.entrate }, { n: 'Spese', c: 'var(--t-orange)', v: m => m.uscite }, { n: 'Conto comune', c: 'var(--t-pink)', v: m => m.contoComune }, { n: 'Fineco', c: 'var(--t-blue)', v: m => m.fineco }];
+  const bon = M.ordina(D.movimenti.filter(m => m.tipo === 'bonifico_fineco')).reverse();
+  const ch = Object.values(D.chiusure).sort((a, b) => a.mese < b.mese ? 1 : -1);
+  const cur = st[st.length - 1], prev = st[st.length - 2];
+  const delta = cur && prev && prev.uscite ? Math.round((cur.uscite - prev.uscite) / prev.uscite * 100) : null;
+  if (!st.length) return '<section class="section"><div class="panel hint">Ancora nessun dato: lo storico si riempie con i movimenti.</div></section>';
+  return `<section class="section"><div class="grid2">
+    <div class="panel stack"><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="kpi"><span class="lab">Spese di ${nomeMese(cur.mese)}</span><span class="val">${E(cur.uscite)}</span></div>
+      ${delta != null ? `<span class="chip ${delta <= 0 ? 'ok' : 'warn'}">${delta <= 0 ? '↓' : '↑'} ${Math.abs(delta)}% sul mese prima</span>` : ''}</div>
+      ${barreMini(st.slice(-6).map(m => ({ lab: MESI[+m.mese.slice(5) - 1].slice(0, 3), v: m.uscite })))}<p class="hint">Spese dalla liquidità e dai fondi; esclusi conto comune e Fineco.</p></div>
+    <div class="panel stack"><div class="row" style="justify-content:space-between"><h2>Dove vanno i soldi</h2><div class="seg">${[['mese', 'Mese'], ['anno', '12 mesi']].map(([v, n]) => `<button data-az="periodo" data-v="${v}" aria-pressed="${per === v}">${n}</button>`).join('')}</div></div>
+      ${ciambella(voci)}</div></div></section>
+  <section class="section"><h2>Entrate e uscite per mese</h2>
+    <div class="panel">${graficoBarre(st, serie)}<div class="legend">${serie.map(s => `<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div></div>
+    <div class="tablewrap"><table><tr><th>Mese</th><th class="n">Entrate</th><th class="n">Spese</th><th class="n">Conto comune</th><th class="n">Fineco</th><th class="n hide-s">di cui risparmio</th><th class="n">Saldo U</th><th class="n">Liquidità U</th><th class="n hide-s">Contanti</th></tr>
+    ${[...st].reverse().map(m => `<tr><td>${nomeMese(m.mese)}</td><td class="n">${E(m.entrate)}</td><td class="n">${E(m.uscite)}</td><td class="n">${E(m.contoComune)}</td><td class="n">${E(m.fineco)}</td><td class="n hide-s">${E(m.finecoRisparmio)}</td><td class="n">${E(m.saldoU)}</td><td class="n">${E(m.liqU)}</td><td class="n hide-s">${E(m.saldoC)}</td></tr>`).join('')}</table></div></section>
+  <section class="section"><h2>Bonifici a Fineco</h2><p class="hint">Il collegamento con l'app investimenti: stessa data e stesso importo in tutte e due.</p>
+    ${bon.length ? `<div class="mlist">${bon.map(m => { const b = m.fineco || {}; return `<div class="mrow" style="cursor:default">${icona(['crescita', 'green'])}<span class="t"><b>${etichettaGiorno(m.data)}</b><small>PAC ${E(b.pac || 0)}${b.sic ? ' · sicurezza ' + E(b.sic) : ''}${b.vita ? ' · vita ' + E(b.vita) : ''}${b.fire ? ' · FIRE ' + E(b.fire) : ''}</small></span><span class="a">${E(-m.importo)}<small class="mut">${m.chiave ? '✓ estratto' : ''}</small></span></div>`; }).join('')}</div>` : '<div class="panel hint">Nessun bonifico registrato.</div>'}</section>
+  <section class="section"><h2>Chiusure</h2>${ch.length ? `<div class="tablewrap"><table><tr><th>Mese</th><th class="n">Saldo U</th><th class="n">Diff. U</th><th class="n">Diff. contanti</th><th class="n">Liquidità U</th><th class="n">Avanzo A</th></tr>
+    ${ch.map(c => `<tr><td>${nomeMese(c.mese)}</td><td class="n">${E(c.saldoU)}</td><td class="n ${c.diffU && Math.abs(c.diffU) > p.tolleranza ? 'red' : ''}">${c.diffU == null ? '—' : E(c.diffU)}</td><td class="n">${c.diffC == null ? '—' : E(c.diffC)}</td><td class="n">${E(c.liqU)}</td><td class="n">${E(c.avanzo)}</td></tr>`).join('')}</table></div>` : '<div class="panel hint">Nessuna chiusura.</div>'}</section>`;
+};
+
+/* ---------- Impostazioni ---------- */
+const PATHS = {};
+function campo(path, lab, tipo, extra) {
+  const v = path.split('.').reduce((o, k) => o == null ? undefined : o[k], S.bozza);
+  let val = v;
+  if (tipo === 'eur' || tipo === 'eurnull') val = v == null ? '' : eIn(v);
+  if (tipo === 'pct') val = v == null ? '' : String(Math.round(v * 1000) / 10).replace('.', ',');
+  if (tipo === 'bool') return `<label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-p="${path}" data-t="bool" ${v ? 'checked' : ''}><span>${lab}</span></label>`;
+  return `<label class="f ${extra || ''}"><span>${lab}</span><input ${tipo === 'date' ? 'type="date"' : 'type="text"'} ${tipo === 'eur' || tipo === 'eurnull' || tipo === 'int' || tipo === 'pct' ? 'class="money" inputmode="decimal"' : ''} data-p="${path}" data-t="${tipo}" value="${esc(val == null ? '' : val)}"></label>`;
+}
+function scriviBozza(path, tipo, el) {
+  const ks = path.split('.'); let o = S.bozza; for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]];
+  const k = ks[ks.length - 1], v = el.type === 'checkbox' ? el.checked : el.value;
+  if (tipo === 'eur') o[k] = leggiEuro(v);
+  else if (tipo === 'eurnull') o[k] = String(v).trim() === '' ? null : leggiEuro(v);
+  else if (tipo === 'int') o[k] = v === '' ? null : parseInt(v, 10);
+  else if (tipo === 'pct') o[k] = (M.centesimi(v) || 0) / 10000;
+  else if (tipo === 'voci') o[k] = String(v).split(';').map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^(.*?)[=:]\s*([\d.,]+)$/); return m ? { nome: m[1].trim(), mensile: leggiEuro(m[2]) } : { nome: x, mensile: 0 }; });
+  else if (tipo === 'date-scad') o[k] = String(v).split(/[,;\s]+/).filter(Boolean).map(x => { const m = x.match(/^(\d{1,2})\/(\d{1,2})$/); return m ? String(m[2]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0') : null; }).filter(Boolean);
+  else if (tipo === 'lista') o[k] = String(v).split(/\n|,/).map(x => x.trim()).filter(Boolean);
+  else o[k] = v;
+}
+VISTE.impostazioni = () => {
+  if (!S.bozza) S.bozza = clone(D.parametri);
+  const p = S.bozza, b = M.bilancioPrevisto(Object.assign({}, D, { parametri: p }));
+  const haPartenza = D.movimenti.some(m => m.tipo === 'partenza');
+  const cambiato = JSON.stringify(p) !== JSON.stringify(D.parametri);
+  const ver = M.controlli(D);
+  const stF = M.statoFineco(D), pctF = Math.round(Math.min(100, Math.max(0, stF.sic / (D.parametri.fineco.sicurezzaObiettivo || 1) * 100)));
+  return `<section class="panel profile"><span class="avatar">${esc(iniziale())}</span><div style="flex:1;min-width:0"><b style="font-size:1.1rem">${esc(nomeUtente() || 'Profilo')}</b><br><small>${esc(UTENTE ? UTENTE.email : 'modalità prova locale')}</small></div><div style="text-align:center"><div class="ring" style="--p:${pctF}"><b>${pctF}%</b></div><small>fondo emergenza</small></div></section>
+  ${cambiato ? '<div class="alert warn" style="position:sticky;top:72px;z-index:3"><b>Modifiche non salvate.</b><span class="spacer"></span><button class="btn small" data-az="impAnnulla">Annulla</button> <button class="btn small primary" data-az="impSalva">Salva</button></div>' : ''}
+  <section class="section"><h2>Saldi di partenza</h2><div class="panel stack">
+    ${haPartenza ? '<p class="hint">Saldi di partenza già inseriti (li trovi tra i movimenti, tipo "Saldo di partenza", e puoi modificarli lì).</p>' : `
+    <p class="hint">Una volta sola: saldo del conto U e contanti a una data, e quanto di quei soldi sta già nei fondi. Il resto è liquidità libera. Proposta [S]: i fondi hanno avuto il primo accantonamento il 27/11/2026.</p>
+    <div class="form"><label class="f"><span>Data</span><input type="date" data-pt="data" value="${M.oggi()}"></label>
+      <label class="f"><span>Saldo conto U</span><input class="money" type="text" data-pt="U"></label>
+      <label class="f"><span>Contanti</span><input class="money" type="text" data-pt="C"></label>
+      ${D.parametri.fondi.map(f => `<label class="f"><span>Fondo ${esc(f.nome)}${f.conto === 'C' ? ' (contanti)' : ''}</span><input class="money" type="text" data-pt="f:${f.id}" value="${eIn(f.conto === 'U' ? f.mensile : 0)}"></label>`).join('')}
+    </div><div><button class="btn primary" data-az="partenza">Registra i saldi di partenza</button></div>`}</div></section>
+  <section class="section"><h2>Bilancio mensile previsto</h2><div class="tablewrap"><table>
+    <tr><td>Entrate</td><td class="n">${E(b.entrate)}</td></tr><tr><td>Conto comune (banca + contanti)</td><td class="n">${E(-b.contoComune)}</td></tr>
+    <tr><td>Verso Fineco</td><td class="n">${E(-b.fineco)}</td></tr><tr><td>Fondi</td><td class="n">${E(-b.fondi)}</td></tr>
+    <tr class="total"><td>Liquidità libera prevista</td><td class="n ${b.liquidita < 0 ? 'red' : ''}">${E(b.liquidita)}</td></tr></table></div>
+    <p class="hint">Con entrate e quote qui sotto. Le uscite che pesano sulla liquidità (carburante, telefono, regali, svago) si vedono nello Storico.</p></section>
+  <section class="section"><h2>Regole del mese</h2><div class="panel form">
+    ${campo('nome', 'Il tuo nome (saluto in Home)', 'txt')}${campo('soglia', 'Soglia liquidità conto U il 26 (5.4 A)', 'eur')}${campo('giornoChiusura', 'Giorno della chiusura', 'int')}${campo('giornoStipendio', 'Giorno dello stipendio', 'int')}${campo('tolleranza', 'Tolleranza riconciliazione', 'eur')}</div></section>
+  <section class="section"><h2>Entrate</h2><div class="tablewrap"><table><tr><th>Nome</th><th>Contenitore</th><th>Giorno</th><th class="n">€/mese</th><th>Nota</th></tr>
+    ${p.entrate.map((e, i) => `<tr class="imp-row"><td><input type="text" data-p="entrate.${i}.nome" data-t="txt" value="${esc(e.nome)}"></td><td><select data-p="entrate.${i}.conto" data-t="txt"><option value="U" ${e.conto === 'U' ? 'selected' : ''}>conto U</option><option value="C" ${e.conto === 'C' ? 'selected' : ''}>contanti</option></select></td><td><input type="text" data-p="entrate.${i}.giorno" data-t="int" value="${e.giorno == null ? '' : e.giorno}" style="width:60px"></td><td><input class="money" type="text" data-p="entrate.${i}.importo" data-t="eur" value="${eIn(e.importo)}" style="width:110px"></td><td><input type="text" data-p="entrate.${i}.nota" data-t="txt" value="${esc(e.nota || '')}"></td></tr>`).join('')}</table></div></section>
+  <section class="section"><h2>Conto comune</h2><div class="panel form">
+    ${campo('contoComune.bonifico', 'Bonifico mensile', 'eur')}${campo('contoComune.giornoBonifico', 'Giorno del bonifico', 'int')}${campo('contoComune.contanti', 'Contanti alla cassa', 'eur')}${campo('contoComune.giornoContanti', 'Giorno dei contanti', 'int')}${campo('contoComune.quotaTredicesima', 'Quota della tredicesima (5.4 B)', 'eur')}</div></section>
+  <section class="section"><h2>Fineco</h2><div class="panel form">
+    ${campo('fineco.pacPieno', 'PAC con fondo emergenza pieno', 'eur')}${campo('fineco.pacRiempimento', 'PAC mentre si riempie', 'eur')}${campo('fineco.quotaSicurezza', 'Quota al conto sicurezza', 'eur')}${campo('fineco.pacMeseMagro', 'PAC in un mese magro', 'eur')}
+    ${campo('fineco.sicurezzaObiettivo', 'Obiettivo fondo emergenza', 'eur')}${campo('fineco.sicurezzaSaldo', 'Saldo conto sicurezza (dall\'app investimenti)', 'eur')}${campo('fineco.sicurezzaData', '… alla data', 'date')}${campo('fineco.sogliaReintegro', 'Soglia di reintegro (5.2.4)', 'eur')}
+    ${campo('fineco.vitaObiettivo', 'Obiettivo conto vita (vuoto = da fissare)', 'eurnull')}${campo('fineco.vitaSaldo', 'Saldo conto vita', 'eur')}${campo('fineco.vitaData', '… alla data', 'date')}${campo('fineco.quotaLibera', 'Parte libera delle straordinarie (%)', 'pct')}
+    <div class="wide">${campo('fineco.primoRiempimento', 'Il fondo emergenza è già stato pieno almeno una volta (vale la soglia di reintegro)', 'bool')}</div></div></section>
+  <section class="section"><div class="section-head"><h2>Fondi</h2><button class="btn small" data-az="fondoNuovo">+ Fondo</button></div>
+    <div class="tablewrap"><table><tr><th>Nome</th><th>Contenitore</th><th class="n">€/mese</th><th class="n">Tetto</th><th>Voci (nome=importo; …)</th><th></th></tr>
+    ${p.fondi.map((f, i) => `<tr class="imp-row"><td><input type="text" data-p="fondi.${i}.nome" data-t="txt" value="${esc(f.nome)}"></td><td><select data-p="fondi.${i}.conto" data-t="txt"><option value="U" ${f.conto === 'U' ? 'selected' : ''}>conto U</option><option value="C" ${f.conto === 'C' ? 'selected' : ''}>contanti</option></select></td><td><input class="money" type="text" data-p="fondi.${i}.mensile" data-t="eur" value="${eIn(f.mensile)}" style="width:100px"></td><td><input class="money" type="text" data-p="fondi.${i}.tetto" data-t="eurnull" value="${f.tetto == null ? '' : eIn(f.tetto)}" style="width:100px"></td><td><input type="text" data-p="fondi.${i}.voci" data-t="voci" value="${esc((f.voci || []).map(v => v.nome + '=' + eIn(v.mensile)).join('; '))}"></td><td><button class="btn small danger" data-az="fondoVia" data-i="${i}">✕</button></td></tr>`).join('')}</table></div>
+    <p class="hint">Fondo viaggi personali: quota mensile e tetto da decidere (regolamento 5.6). Sopra il tetto, l'eccedenza diventa avanzo A alla chiusura del 26.</p></section>
+  <section class="section"><div class="section-head"><h2>Scadenze</h2><button class="btn small" data-az="scadNuova">+ Scadenza</button></div>
+    <div class="tablewrap"><table><tr><th>Nome</th><th>Fondo</th><th class="n">Importo</th><th>Date (gg/mm, …)</th><th></th></tr>
+    ${p.scadenze.map((s, i) => `<tr class="imp-row"><td><input type="text" data-p="scadenze.${i}.nome" data-t="txt" value="${esc(s.nome)}"></td><td><select data-p="scadenze.${i}.fondo" data-t="txt">${p.fondi.map(f => `<option value="${f.id}" ${s.fondo === f.id ? 'selected' : ''}>${esc(f.nome)}</option>`).join('')}</select></td><td><input class="money" type="text" data-p="scadenze.${i}.importo" data-t="eur" value="${eIn(s.importo)}" style="width:100px"></td><td><input type="text" data-p="scadenze.${i}.date" data-t="date-scad" value="${esc((s.date || []).map(d => d.slice(3) + '/' + d.slice(0, 2)).join(', '))}"></td><td><button class="btn small danger" data-az="scadVia" data-i="${i}">✕</button></td></tr>`).join('')}</table></div></section>
+  <section class="section"><h2>Categorie delle spese dalla liquidità</h2><div class="panel">${`<textarea data-p="categorie" data-t="lista">${esc(p.categorie.join('\n'))}</textarea>`}<p class="hint">Una per riga.</p></div></section>
+  <section class="section"><h2>Backup ed export</h2><div class="panel stack"><div class="row">
+    <button class="btn" data-az="backup">Scarica backup completo (.json)</button>
+    <label class="btn">Importa backup (sostituisce tutto)<input type="file" accept=".json" data-az-change="importaBackup" hidden></label>
+    <button class="btn" data-az="xlsx">Scarica .xlsx</button></div>
+    <p class="hint">Il backup contiene tutto (impostazioni, regole, movimenti, chiusure, diario). Il file .xlsx serve per lavorare in chat con Claude.</p>
+    ${ver.length ? `<details><summary>Controlli (${ver.length})</summary>${alerts(ver)}</details>` : '<p class="hint">Controlli: nessun problema.</p>'}</div></section>
+  <section class="section"><div class="panel row"><span class="hint">Finanze F. v${VERSIONE} · ${LOCALE ? 'modalità prova locale' : 'Firebase ' + esc(CFG.projectId)}</span><span class="spacer"></span>${LOCALE ? '<button class="btn small danger" data-az="azzera">Cancella i dati di prova</button>' : '<button class="btn small" data-az="esci">Esci</button>'}</div></section>`;
+};
+
+/* ---------- export ---------- */
+function scarica(nome, contenuto, tipo) {
+  const blob = contenuto instanceof Blob ? contenuto : new Blob([contenuto], { type: tipo });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function backup() { scarica('backup-finanze-' + M.oggi() + '.json', JSON.stringify(Object.assign({ esportato: new Date().toISOString(), versioneApp: VERSIONE }, D), null, 2), 'application/json'); }
+async function esportaXlsx() {
+  try { await caricaSheetJS(); } catch (e) { alert('Per l\'export .xlsx serve la connessione (libreria SheetJS).'); return; }
+  const p = D.parametri, eu = c => c == null ? null : c / 100, fondi = M.tuttiFondi(p);
+  const mov = [['Data', 'Contenitore', 'Tipo', 'Descrizione', 'Importo €', 'Categoria', ...fondi.map(f => 'Fondo: ' + f.nome), 'PAC', 'Sicurezza', 'Vita', 'FIRE extra', 'Nota', 'Nell\'estratto']];
+  M.ordina(D.movimenti).forEach(m => mov.push([m.data, m.conto === 'C' ? 'contanti' : 'conto U', M.TIPI[m.tipo] || m.tipo, m.descrizione || '', eu(m.importo), m.categoria || '', ...fondi.map(f => (m.alloc || {})[f.id] ? eu(m.alloc[f.id]) : null), ...(m.fineco ? ['pac', 'sic', 'vita', 'fire'].map(k => eu(m.fineco[k] || 0)) : [null, null, null, null]), m.nota || '', m.chiave ? 'sì' : '']));
+  const s = M.saldi(D), sal = [['Voce', 'Contenitore', 'Saldo €', '€/mese', 'Tetto €'], ['Conto U', 'conto U', eu(s.U)], ['Liquidità libera U', 'conto U', eu(s.liqU)], ['Contanti', 'contanti', eu(s.C)], ['Liquidità contanti', 'contanti', eu(s.liqC)]];
+  fondi.forEach(f => sal.push([f.nome, f.conto === 'C' ? 'contanti' : 'conto U', eu(s.fondi[f.id] || 0), eu(f.mensile), eu(f.tetto)]));
+  const st = M.storico(D), mes = [['Mese', 'Entrate €', 'Stipendio', 'Coaching', 'Extra', 'Spese', 'Conto comune', 'Fineco', 'di cui PAC+FIRE', 'di cui sicurezza+vita', 'Saldo U', 'Liquidità U', 'Contanti']];
+  st.forEach(m => mes.push([m.mese, eu(m.entrate), eu(m.stipendio), eu(m.coaching), eu(m.extra), eu(m.uscite), eu(m.contoComune), eu(m.fineco), eu(m.finecoPac), eu(m.finecoRisparmio), eu(m.saldoU), eu(m.liqU), eu(m.saldoC)]));
+  const chi = [['Mese', 'Data', 'Saldo banca U', 'Diff. U', 'Contanti contati', 'Diff. contanti', 'Liquidità U', 'Avanzo A', '→ sicurezza', '→ vita', '→ FIRE']];
+  Object.values(D.chiusure).sort((a, b) => a.mese < b.mese ? -1 : 1).forEach(c => chi.push([c.mese, c.data, eu(c.saldoU), eu(c.diffU), eu(c.contantiContati), eu(c.diffC), eu(c.liqU), eu(c.avanzo), eu(c.dest.sic), eu(c.dest.vita), eu(c.dest.fire)]));
+  const bon = [['Data', 'Totale €', 'PAC', 'Sicurezza', 'Vita', 'FIRE extra']];
+  M.ordina(D.movimenti.filter(m => m.tipo === 'bonifico_fineco')).forEach(m => { const b = m.fineco || {}; bon.push([m.data, eu(-m.importo), eu(b.pac || 0), eu(b.sic || 0), eu(b.vita || 0), eu(b.fire || 0)]); });
+  const sca = [['Data', 'Scadenza', 'Fondo', 'Importo €', 'Fondo prima', 'Dopo']]; M.proiezione(D, M.oggi(), 12).scadenze.forEach(x => sca.push([x.data, x.nome, x.fondoNome, eu(x.importo), eu(x.prima), eu(x.dopo)]));
+  const dia = [['Data', 'Nota']]; [...D.diario].sort((a, b) => a.data < b.data ? -1 : 1).forEach(v => dia.push([v.data, v.testo]));
+  const par = [['Parametro', 'Valore']]; const piatto = (o, pre) => Object.entries(o).forEach(([k, v]) => { if (v && typeof v === 'object' && !Array.isArray(v)) piatto(v, pre + k + '.'); else par.push([pre + k, Array.isArray(v) ? JSON.stringify(v) : v]); }); piatto(p, '');
+  const wb = XLSX.utils.book_new();
+  [['Movimenti', mov], ['Saldi', sal], ['Mesi', mes], ['Chiusure', chi], ['Bonifici Fineco', bon], ['Scadenze', sca], ['Diario', dia], ['Parametri', par]].forEach(([n, a]) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(a), n));
+  XLSX.writeFile(wb, 'finanze-' + M.oggi() + '.xlsx');
+}
+
+/* ================= AZIONI ================= */
+const AZ = {
+  login,
+  altro() { S.altro = !S.altro; rimani(); render(); },
+  chiudiAltro() { S.altro = false; rimani(); render(); },
+  occhio() { S.nascondi = !S.nascondi; prova(() => localStorage.setItem('finanze-nascondi', S.nascondi ? '1' : '')); rimani(); render(); },
+  rapido(el) { S.errMov = null; const t = el.dataset.tipo; apriMovimento({ id: null, data: M.oggi(), conto: 'U', tipo: t, descrizione: t === 'prelievo' ? 'Prelievo' : '', importo: 0, alloc: {}, categoria: '', nota: '' }); if (t === 'prelievo') { BOZZA._dir = 'UC'; disegnaDialogo(); } },
+  verso(el) { S.f.verso = el.dataset.v; S.mostra = 60; rimani(); render(); },
+  periodo(el) { S.periodo = el.dataset.v; rimani(); render(); },
+  tema() { const r = document.documentElement, scuro = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = scuro ? 'light' : 'dark'; prova(() => localStorage.setItem('finanze-tema', r.dataset.theme)); },
+  nuovoMov() { S.errMov = null; apriMovimento(null); },
+  apriMov(el) { S.errMov = null; apriMovimento(D.movimenti.find(m => m.id === el.dataset.id)); },
+  chiudiDlg() { $('#dlg').close(); }, salvaMov: salvaMovimento, eliminaMov: eliminaMovimento,
+  altri() { S.mostra += 60; rimani(); render(); },
+  async confermaChiusura() {
+    const p = D.parametri, banca = S.ch.banca === '' ? null : leggiEuro(S.ch.banca), cont = S.ch.contanti === '' ? null : leggiEuro(S.ch.contanti);
+    if (banca == null && !confirm('Chiudere senza il saldo UniCredit? Il controllo resterà vuoto.')) return;
+    const ch = M.chiusura(D, S.meseCh, banca, cont), mv = M.movimentoAvanzo(ch);
+    const rec = { mese: ch.mese, data: ch.data, saldoBancaU: banca, contantiContati: cont, saldoU: ch.saldi.U, saldoC: ch.saldi.C, diffU: ch.diffU, diffC: ch.diffC, liqU: ch.saldi.liqU, liqC: ch.saldi.liqC, stipAnticipato: ch.stipAnticipato, avanzo: ch.avanzo, dest: ch.dest, eccedenze: ch.eccedenze, fondi: ch.saldi.fondi, movimentoId: mv ? mv.id : null, creato: Date.now() };
+    S.ch = { banca: '', contanti: '' }; rimani();
+    await salva(async () => { if (mv) await Archivio.movimenti([mv]); await Archivio.chiusura(rec); }, 'Chiusura registrata' + (ch.avanzo ? ': avanzo ' + E(ch.avanzo) + ' in attesa per Fineco' : ''));
+  },
+  async annullaChiusura() {
+    const c = D.chiusure[S.meseCh]; if (!c || !confirm('Annullare la chiusura di ' + nomeMese(S.meseCh) + '? Viene tolto anche lo spostamento dell\'avanzo.')) return;
+    if (c.movimentoId && D.movimenti.some(m => m.tipo === 'bonifico_fineco' && m.data > c.data && M.meseDi(m.data) === c.mese)) alert('Attenzione: il bonifico a Fineco di questo mese è già registrato e conteneva l\'avanzo. Controlla le voci del bonifico.');
+    rimani(); await salva(async () => { if (c.movimentoId) await Archivio.elimina([c.movimentoId]); await Archivio.eliminaChiusura(c.mese); }, 'Chiusura annullata');
+  },
+  rettifica() {
+    const banca = leggiEuro(S.ch.banca), ch = M.chiusura(D, S.meseCh, banca, null);
+    S.errMov = null; apriMovimento({ id: null, data: ch.data, conto: 'U', tipo: 'rettifica', descrizione: 'Rettifica alla chiusura di ' + nomeMese(S.meseCh), importo: ch.diffU, alloc: {}, nota: 'differenza con il saldo UniCredit' });
+  },
+  async registraStipendio(el) {
+    if (el.dataset.gia && !confirm('Il bonifico a Fineco di questo mese è già registrato. Registrare di nuovo?')) return;
+    const p = D.parametri, d27 = S.st.data || M.dataNelMese(S.meseCh, p.giornoStipendio);
+    const pac = S.st.pac === undefined || S.st.pac === '' ? null : leggiEuro(S.st.pac), stip = S.st.stip === undefined || S.st.stip === '' ? null : leggiEuro(S.st.stip);
+    const base = M.pianoFineco(D, d27), ps = M.pianoStipendio(D, d27, { pac, stipendio: stip });
+    let nota = null;
+    if (pac != null && pac !== base.pac) { const mot = prompt('PAC ' + E(base.pac) + ' → ' + E(pac) + '. Motivo (va nel diario):', ps.liqUDopo < 0 ? 'mese magro di personal (regola 5.2.3)' : ''); if (mot === null) return; nota = { data: d27, testo: 'PAC del ' + it(d27) + ': ' + E(base.pac) + ' → ' + E(pac) + '. Motivo: ' + mot }; }
+    if (ps.liqUDopo < 0 && !confirm('Dopo questi movimenti la liquidità del conto U va a ' + E(ps.liqUDopo) + '. Registrare lo stesso?')) return;
+    const movs = M.movimentiStipendio(D, ps);
+    S.st = {}; rimani();
+    await salva(async () => { await Archivio.movimenti(movs); if (nota) await Archivio.diario(nota); }, movs.length + ' movimenti registrati. Ricorda il bonifico nell\'app investimenti.');
+  },
+  async registraContanti() {
+    const p = D.parametri, d = S.st.d7 || M.dataNelMese(M.meseDi(M.oggi()), p.contoComune.giornoContanti);
+    const lez = leggiEuro(S.st.lez !== undefined ? S.st.lez : eIn((p.entrate.find(e => e.id === 'lez') || {}).importo)), cassa = leggiEuro(S.st.cassa !== undefined ? S.st.cassa : eIn(p.contoComune.contanti));
+    const t = Date.now(), movs = [];
+    if (lez) movs.push({ id: M.nuovoId(), data: d, conto: 'C', tipo: 'coaching', importo: lez, descrizione: 'Coach lezioni', alloc: {}, nota: '', creato: t });
+    if (cassa) movs.push({ id: M.nuovoId(), data: d, conto: 'C', tipo: 'conto_comune', importo: -cassa, descrizione: 'Contanti alla cassa del conto comune', alloc: {}, nota: '', creato: t + 1 });
+    S.st.d7 = undefined; S.st.lez = undefined; S.st.cassa = undefined; rimani();
+    await salva(() => Archivio.movimenti(movs), 'Contanti registrati');
+  },
+  personal() { S.errMov = null; apriMovimento({ id: null, data: M.oggi(), conto: 'C', tipo: 'coaching', descrizione: 'Coach personal', importo: 4500, alloc: {}, nota: '' }); },
+  async eseguiImport() { await eseguiImport(); }, annullaImport() { S.imp = null; render(); },
+  regolaDaRiga(el) { leggiTabellaImport(); leggiRegole(); const a = S.imp.analisi[+el.dataset.i], pr = a.proposta; const parola = prompt('Testo da cercare nella descrizione (parole separate da |):', a.riga.descrizione.toLowerCase().split(' ').filter(w => w.length > 3).slice(0, 2).join(' ')); if (!parola) return; const g = { cerca: parola.toLowerCase(), segno: a.riga.importo > 0 ? 'entrata' : 'uscita', tipo: pr.tipo }; if (pr.fondo) g.fondo = pr.fondo; if (pr.categoria) g.categoria = pr.categoria; D.regole.unshift(g); rimani(); salva(async () => { await Archivio.importazione(); analizza(); }, 'Regola aggiunta in cima'); },
+  rgNuova() { leggiRegole(); D.regole.push({ cerca: '', segno: 'uscita', tipo: 'spesa' }); rimani(); render(); },
+  rgVia(el) { leggiRegole(); D.regole.splice(+el.dataset.i, 1); rimani(); render(); },
+  rgSu(el) { leggiRegole(); const i = +el.dataset.i; if (i > 0) { [D.regole[i - 1], D.regole[i]] = [D.regole[i], D.regole[i - 1]]; } rimani(); render(); },
+  async rgSalva() { leggiRegole(); D.regole = D.regole.filter(g => g.cerca.trim()); rimani(); await salva(() => Archivio.importazione(), 'Regole salvate'); if (S.imp) { analizza(); render(); } },
+  async sposta() {
+    const v = {}; $$('[data-sp]').forEach(el => v[el.dataset.sp] = el.value); const imp = leggiEuro(v.imp);
+    if (!imp || imp < 0) return alert('Importo mancante.'); if (v.da === v.a) return alert('Da e A sono uguali.');
+    const alloc = {}; if (v.da) alloc[v.da] = -imp; if (v.a) alloc[v.a] = (alloc[v.a] || 0) + imp;
+    const m = { id: M.nuovoId(), data: v.data, conto: v.conto, tipo: 'giroconto_fondi', importo: 0, descrizione: 'Da ' + (v.da ? nomeFondo(v.da) : 'liquidità') + ' a ' + (v.a ? nomeFondo(v.a) : 'liquidità'), alloc, nota: v.nota || '' };
+    rimani(); await salva(() => Archivio.movimenti([m]), 'Spostamento registrato');
+  },
+  exCalcola() { leggiExtra(); S.extra.scelta = null; S.extra.motivo = ''; rimani(); render(); },
+  exRicalcola() { leggiExtra(); rimani(); render(); },
+  exRegola() { leggiExtra(); S.extra.scelta = null; S.extra.motivo = ''; rimani(); render(); },
+  async exRegistra() {
+    leggiExtra(); const X = S.extra, imp = leggiEuro(X.importo);
+    const prop = X.tipo === 'tredicesima' ? M.calcolaB(D, imp, X.data) : M.calcolaC(D, imp, X.data, X.libera);
+    const sc = Object.assign({}, prop, X.scelta || {});
+    const somma = ['contoComune', 'viaggi', 'liquidita', 'sic', 'vita', 'fire'].reduce((a, k) => a + (sc[k] || 0), 0);
+    if (somma !== imp) return alert('La scelta somma ' + E(somma) + ', non ' + E(imp) + '.');
+    const dif = M.differenzeExtra(prop, sc);
+    if (dif.length && !String(X.motivo || '').trim()) return alert('Hai cambiato la ripartizione della regola: scrivi il motivo (va nel diario).');
+    const movs = M.movimentiExtra(D, sc, X.data, X.descrizione || M.TIPI[X.tipo]);
+    const nota = dif.length ? { data: X.data, testo: (X.tipo === 'tredicesima' ? 'Tredicesima' : 'Somma straordinaria') + ' ' + E(imp) + (X.descrizione ? ' (' + X.descrizione + ')' : '') + ': deviazione dalla regola 5.4 — ' + dif.join('; ') + '. Motivo: ' + X.motivo } : null;
+    S.extra = null; rimani();
+    await salva(async () => { await Archivio.movimenti(movs); if (nota) await Archivio.diario(nota); }, 'Somma registrata');
+  },
+  async nuovaNota() { const t = prompt('Nota per il diario (data di oggi):'); if (!t) return; rimani(); await salva(() => Archivio.diario({ data: M.oggi(), testo: t }), 'Nota salvata'); },
+  async eliminaNota(el) { if (!confirm('Eliminare la nota?')) return; rimani(); await salva(() => Archivio.eliminaDiario(el.dataset.id)); },
+  async partenza() {
+    const v = {}; $$('[data-pt]').forEach(el => v[el.dataset.pt] = el.value);
+    if (String(v.U).trim() === '') return alert('Inserisci il saldo del conto U.');
+    const fondi = {}; Object.keys(v).filter(k => k.startsWith('f:')).forEach(k => fondi[k.slice(2)] = leggiEuro(v[k]));
+    const movs = M.movimentiPartenza(D, v.data, leggiEuro(v.U), leggiEuro(v.C), fondi);
+    const tmp = Object.assign({}, D, { movimenti: movs }), s = M.saldi(tmp);
+    if (s.liqU < 0 && !confirm('I fondi del conto U superano il saldo (liquidità ' + E(s.liqU) + '). Continuare?')) return;
+    rimani(); await salva(() => Archivio.movimenti(movs), 'Saldi di partenza registrati');
+  },
+  impAnnulla() { S.bozza = null; rimani(); render(); },
+  async impSalva() {
+    const p = S.bozza;
+    const usati = new Set(); D.movimenti.forEach(m => Object.keys(m.alloc || {}).forEach(f => usati.add(f)));
+    const s = M.saldi(D); for (const f of D.parametri.fondi) { const n = p.fondi.find(x => x.id === f.id); if (n && n.conto !== f.conto && s.fondi[f.id]) return alert('Il fondo ' + f.nome + ' ha un saldo: non può cambiare contenitore. Prima spostalo a zero.'); }
+    D.parametri = clone(p); S.bozza = null; rimani();
+    await salva(() => Archivio.parametri(), 'Impostazioni salvate');
+  },
+  fondoNuovo() { const n = prompt('Nome del nuovo fondo:'); if (!n) return; let id = n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '').slice(0, 12) || 'fondo'; while (M.tuttiFondi(S.bozza).some(f => f.id === id)) id += '1'; S.bozza.fondi.push({ id, nome: n, conto: 'U', mensile: 0, tetto: null, voci: [] }); rimani(); render(); },
+  fondoVia(el) { const f = S.bozza.fondi[+el.dataset.i]; if (D.movimenti.some(m => (m.alloc || {})[f.id])) return alert('Il fondo ' + f.nome + ' ha movimenti: non si può togliere. Puoi metterne la quota a zero.'); if ((S.bozza.scadenze || []).some(s => s.fondo === f.id)) return alert('Togli prima le scadenze di questo fondo.'); S.bozza.fondi.splice(+el.dataset.i, 1); rimani(); render(); },
+  scadNuova() { S.bozza.scadenze.push({ id: 's' + Date.now().toString(36), nome: 'Nuova scadenza', fondo: S.bozza.fondi[0].id, importo: 0, date: [] }); rimani(); render(); },
+  scadVia(el) { S.bozza.scadenze.splice(+el.dataset.i, 1); rimani(); render(); },
+  backup, xlsx: esportaXlsx,
+  async azzera() { if (!confirm('Cancellare tutti i dati di prova di questo browser?')) return; prova(() => localStorage.removeItem(CHIAVE_LOCALE)); D = M.datiVuoti(); S.bozza = null; render(); },
+  async esci() { await firebase.auth().signOut(); },
+};
+const AZ_CHANGE = {
+  meseCh(el) { S.meseCh = el.value; S.ch = { banca: '', contanti: '' }; S.st = {}; render(); },
+  async fileImport(el) { const f = el.files[0]; if (!f) return; try { await leggiFileImport(f); } catch (e) { alert('Non riesco a leggere il file: ' + e.message); } render(); },
+  spConto(el) { S.sp = { conto: el.value }; rimani(); render(); },
+  async importaBackup(el) {
+    const f = el.files[0]; if (!f) return;
+    let n; try { n = JSON.parse(await f.text()); } catch (e) { return alert('File non valido.'); }
+    if (!n.parametri || !Array.isArray(n.movimenti)) return alert('Non sembra un backup di questa app.');
+    if (!confirm('Sostituire TUTTI i dati con il backup del ' + (n.esportato || '?').slice(0, 10) + ' (' + n.movimenti.length + ' movimenti)?')) return;
+    const nuovo = { parametri: n.parametri, regole: n.regole || M.regolePredefinite(), mappa: n.mappa || null, movimenti: n.movimenti, chiusure: n.chiusure || {}, diario: n.diario || [] };
+    S.bozza = null; await salva(() => Archivio.sostituisci(nuovo), 'Backup importato');
+  },
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]');
+  if (t && !t.closest('dialog')) { e.preventDefault(); S.altro = false; if (S.tab === 'impostazioni' && t.dataset.tab !== 'impostazioni' && S.bozza && JSON.stringify(S.bozza) !== JSON.stringify(D.parametri) && !confirm('Ci sono impostazioni non salvate. Uscire lo stesso?')) return; if (t.dataset.tab !== 'impostazioni') S.bozza = null; S.tab = t.dataset.tab; render(); window.scrollTo(0, 0); return; }
+  const a = e.target.closest('[data-az]');
+  if (a && a.dataset.az === 'chiudiAltro' && e.target.closest('[data-stop]')) return;
+  if (a && AZ[a.dataset.az]) { e.preventDefault(); AZ[a.dataset.az](a); }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.azChange && AZ_CHANGE[el.dataset.azChange]) return AZ_CHANGE[el.dataset.azChange](el);
+  if (el.closest('#dlg') && el.dataset.ridisegna) { leggiDialogo(); if (el.dataset.b === 'tipo') { BOZZA.alloc = {}; BOZZA._multi = ZERO.includes(BOZZA.tipo) || SEGNO.includes(BOZZA.tipo) || ['tredicesima', 'straordinaria'].includes(BOZZA.tipo); } if (el.dataset.b === 'conto') BOZZA.alloc = {}; disegnaDialogo(); return; }
+  if (el.closest('#dlg') && el.dataset.b === '_dest') { leggiDialogo(); disegnaDialogo(); return; }
+  if (el.dataset.ch) { S.ch[el.dataset.ch] = el.value; rimani(); render(); return; }
+  if (el.dataset.st) { S.st[el.dataset.st] = el.value; rimani(); render(); return; }
+  if (el.dataset.fl) { S.f[el.dataset.fl] = el.value; S.mostra = 60; rimani(); render(); return; }
+  if (el.dataset.mp) { const I = S.imp; I.mappa[el.dataset.mp] = el.dataset.mp === 'riga' ? Math.max(0, (+el.value || 1) - 1) : +el.value; analizza(); rimani(); render(); return; }
+  if (el.dataset.impTipo) { leggiTabellaImport(); rimani(); render(); return; }
+  if (el.dataset.ex) { leggiExtra(); if (el.dataset.exRidisegna || el.dataset.ex === 'libera') { S.extra.scelta = null; rimani(); render(); } return; }
+  if (el.dataset.p && S.bozza) { scriviBozza(el.dataset.p, el.dataset.t, el); rimani(); render(); return; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#dlg input[type=text]')) { e.preventDefault(); salvaMovimento(); } });
+avvia();
+</script>
+</body>
+</html>

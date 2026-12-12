@@ -1,0 +1,12 @@
+rules_version = '2';
+// App finanze personali: legge e scrive SOLO l'account scritto qui sotto.
+// Sostituisci l'indirizzo con la tua email Google (la stessa di firebase-config.js).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email == "INSERISCI-LA-TUA-EMAIL@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+  }
+}
