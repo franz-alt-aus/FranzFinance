@@ -1,7 +1,7 @@
 // Collegamento al progetto Firebase dell'app finanze personali.
 // Si compila UNA VOLTA SOLA (guida, passo 4) e poi non si ricarica più su GitHub.
 // Finché apiKey contiene "INSERISCI", l'app parte in modalità prova (dati solo nel browser).
-window.firebaseConfig = {
+window.FIREBASE_CONFIG = { 
     apiKey: "AIzaSyAhjq3zajs90AqzxRFbeFNlbAEKwfVAp5g",
     authDomain: "franzfinance-a43bb.firebaseapp.com",
     projectId: "franzfinance-a43bb",
